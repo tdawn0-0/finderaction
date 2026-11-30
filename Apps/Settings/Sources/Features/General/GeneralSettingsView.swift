@@ -2,7 +2,7 @@ import AppKit
 import SwiftUI
 
 struct GeneralSettingsView: View {
-    private static let repositoryURL = URL(string: "https://github.com/tdawn0-0/FinderActions")!
+    private static let repositoryURL = URL(string: "https://github.com/tdawn0-0/finderaction")!
 
     @Environment(AppState.self) private var state
     @Environment(\.openURL) private var openURL

@@ -24,7 +24,7 @@ export const FaqSection: React.FC<FaqSectionProps> = ({ lang }) => {
             {t.note}
           </p>
           <a
-            href="https://github.com/tdawn0-0/FinderActions/issues"
+            href="https://github.com/tdawn0-0/finderaction/issues"
             target="_blank"
             rel="noopener noreferrer"
             className="mt-1 text-[14.5px] font-medium text-[var(--color-accent)] hover:underline"

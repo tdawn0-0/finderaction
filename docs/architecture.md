@@ -54,7 +54,7 @@ Right-click → Extension filters snapshot by selection → user picks item
 
 | Target | Sandbox | Role |
 |--------|---------|------|
-| FinderActions (Host) | **No** | AppKit menu + IPC + executor |
+| FinderAction (Host) | **No** | AppKit menu + IPC + executor |
 | FinderActionsSettings | **No** | SwiftUI settings; exits on close |
 | FinderSync | Yes | Menu only |
 | FinderActionsCore | — | Shared models / matching / quoting |

@@ -1,6 +1,6 @@
 # 打包公证与 Web 部署工作流
 
-FinderActions 支持通过官方开发者签名与公证的拖拽安装 DMG 镜像与 ZIP 压缩包分发；宣传网站基于 Cloudflare Workers + Static Assets 边缘网络托管。
+FinderAction 支持通过官方开发者签名与公证的拖拽安装 DMG 镜像与 ZIP 压缩包分发；宣传网站基于 Cloudflare Workers + Static Assets 边缘网络托管。
 
 ---
 
@@ -141,8 +141,8 @@ npm run deploy
      build/releases/<version>-<build>-<timestamp>/FinderActions-1.0.0.dmg.sha256 \
      build/releases/<version>-<build>-<timestamp>/FinderActions-1.0.0-1.zip \
      build/releases/<version>-<build>-<timestamp>/FinderActions-1.0.0-1.zip.sha256 \
-     --title "FinderActions v1.0.0" \
-     --notes "FinderActions 初始公开发布版本。"
+     --title "FinderAction v1.0.0" \
+     --notes "FinderAction 初始公开发布版本。"
    ```
 4. 部署最新宣传网页以同步下载地址：
    ```bash

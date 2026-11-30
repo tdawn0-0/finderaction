@@ -35,10 +35,10 @@ final class StatusMenuController: NSObject, NSMenuDelegate {
         if let button = statusItem.button {
             button.image = NSImage(
                 systemSymbolName: "hammer.fill",
-                accessibilityDescription: NSLocalizedString("FinderActions", comment: "App name")
+                accessibilityDescription: NSLocalizedString("FinderAction", comment: "App name")
             )
-            button.toolTip = NSLocalizedString("FinderActions", comment: "App name")
-            button.setAccessibilityLabel(NSLocalizedString("FinderActions", comment: "App name"))
+            button.toolTip = NSLocalizedString("FinderAction", comment: "App name")
+            button.setAccessibilityLabel(NSLocalizedString("FinderAction", comment: "App name"))
         }
 
         let menu = NSMenu()
@@ -76,7 +76,7 @@ final class StatusMenuController: NSObject, NSMenuDelegate {
         let count = appState.activeExecutions.count
         statusItem.length = count == 0 ? NSStatusItem.squareLength : NSStatusItem.variableLength
         statusItem.button?.title = count == 0 ? "" : " \(count)"
-        statusItem.button?.toolTip = count == 0 ? String(localized: "FinderActions") : String(localized: "Running tasks: \(count)")
+        statusItem.button?.toolTip = count == 0 ? String(localized: "FinderAction") : String(localized: "Running tasks: \(count)")
         let submenu = NSMenu()
         for run in appState.activeExecutions.values.sorted(by: { $0.startedAt > $1.startedAt }).prefix(10) {
             let item = NSMenuItem(title: String(localized: "Running: \(run.actionName) (\(run.paths.count))"), action: nil, keyEquivalent: "")

@@ -26,7 +26,7 @@ final class SettingsWindowController: NSObject, NSWindowDelegate {
         let rootView = SettingsRootView().environment(appState)
         let controller = makeWindowController(
             kind: .settings,
-            title: NSLocalizedString("FinderActions Settings", comment: "Settings window title"),
+            title: NSLocalizedString("FinderAction Settings", comment: "Settings window title"),
             contentSize: NSSize(width: 1000, height: 640),
             resizable: true,
             rootView: rootView
@@ -47,7 +47,7 @@ final class SettingsWindowController: NSObject, NSWindowDelegate {
         .environment(appState)
         let controller = makeWindowController(
             kind: .onboarding,
-            title: NSLocalizedString("FinderActions Setup", comment: "Onboarding window title"),
+            title: NSLocalizedString("FinderAction Setup", comment: "Onboarding window title"),
             contentSize: NSSize(width: 480, height: 520),
             resizable: false,
             rootView: rootView

@@ -1953,70 +1953,70 @@
         }
       }
     },
-    "FinderActions Settings" : {
+    "FinderAction Settings" : {
       "extractionState" : "manual",
       "localizations" : {
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "FinderActions Settings"
+            "value" : "FinderAction Settings"
           }
         },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "FinderActions 设置"
+            "value" : "FinderAction 设置"
           }
         }
       }
     },
-    "FinderActions Setup" : {
+    "FinderAction Setup" : {
       "extractionState" : "manual",
       "localizations" : {
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "FinderActions Setup"
+            "value" : "FinderAction Setup"
           }
         },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "配置 FinderActions"
+            "value" : "配置 FinderAction"
           }
         }
       }
     },
-    "FinderActions failed" : {
+    "FinderAction failed" : {
       "extractionState" : "manual",
       "localizations" : {
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "FinderActions failed"
+            "value" : "FinderAction failed"
           }
         },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "FinderActions 执行失败"
+            "value" : "FinderAction 执行失败"
           }
         }
       }
     },
-    "FinderActions is installed in /Applications" : {
+    "FinderAction is installed in /Applications" : {
       "extractionState" : "manual",
       "localizations" : {
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "FinderActions is installed in /Applications"
+            "value" : "FinderAction is installed in /Applications"
           }
         },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "FinderActions 已安装在 /Applications 应用程序目录"
+            "value" : "FinderAction 已安装在 /Applications 应用程序目录"
           }
         }
       }
@@ -2803,19 +2803,19 @@
         }
       }
     },
-    "Not registered — launch FinderActions from Applications" : {
+    "Not registered — launch FinderAction from Applications" : {
       "extractionState" : "manual",
       "localizations" : {
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Not registered — launch FinderActions from Applications"
+            "value" : "Not registered — launch FinderAction from Applications"
           }
         },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "尚未注册 — 请从“应用程序”启动 FinderActions"
+            "value" : "尚未注册 — 请从“应用程序”启动 FinderAction"
           }
         }
       }
@@ -3398,19 +3398,19 @@
         }
       }
     },
-    "Recommended: Move FinderActions to /Applications" : {
+    "Recommended: Move FinderAction to /Applications" : {
       "extractionState" : "manual",
       "localizations" : {
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Recommended: Move FinderActions to /Applications"
+            "value" : "Recommended: Move FinderAction to /Applications"
           }
         },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "建议：将 FinderActions 移动到 /Applications 应用程序目录"
+            "value" : "建议：将 FinderAction 移动到 /Applications 应用程序目录"
           }
         }
       }
@@ -4092,19 +4092,19 @@
         }
       }
     },
-    "Set Up FinderActions" : {
+    "Set Up FinderAction" : {
       "extractionState" : "manual",
       "localizations" : {
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Set Up FinderActions"
+            "value" : "Set Up FinderAction"
           }
         },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "设置 FinderActions"
+            "value" : "设置 FinderAction"
           }
         }
       }

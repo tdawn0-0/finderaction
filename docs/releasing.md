@@ -1,6 +1,6 @@
 # Developer ID Release & Web Deployment Workflow
 
-FinderActions is distributed outside the Mac App Store as a notarized drag-and-drop DMG installer and ZIP archive. Its promotional landing page is hosted on Cloudflare Workers with Static Assets.
+FinderAction is distributed outside the Mac App Store as a notarized drag-and-drop DMG installer and ZIP archive. Its promotional landing page is hosted on Cloudflare Workers with Static Assets.
 
 ---
 
@@ -142,7 +142,7 @@ What this does:
      build/releases/<version>-<build>-<timestamp>/FinderActions-1.0.0.dmg.sha256 \
      build/releases/<version>-<build>-<timestamp>/FinderActions-1.0.0-1.zip \
      build/releases/<version>-<build>-<timestamp>/FinderActions-1.0.0-1.zip.sha256 \
-     --title "FinderActions v1.0.0" \
+     --title "FinderAction v1.0.0" \
      --notes "Initial public release of FinderActions."
    ```
 4. Deploy the latest website:

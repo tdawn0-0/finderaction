@@ -140,7 +140,7 @@ export const Hero: React.FC<HeroProps> = ({ lang }) => {
           </a>
 
           <a
-            href="https://github.com/tdawn0-0/FinderActions"
+            href="https://github.com/tdawn0-0/finderaction"
             target="_blank"
             rel="noopener noreferrer"
             className="btn-ghost"

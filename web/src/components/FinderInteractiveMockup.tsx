@@ -119,7 +119,7 @@ export const FinderInteractiveMockup: React.FC<FinderInteractiveMockupProps> = (
     { name: 'Finder', bg: 'linear-gradient(180deg,#59b8ff,#0a6ce8)', icon: <Folder className="w-6 h-6 text-white" strokeWidth={1.8} />, active: true },
     { name: 'Ghostty', bg: 'linear-gradient(180deg,#2c2e3b,#14151c)', icon: <Terminal className="w-6 h-6 text-[#4cc38a]" strokeWidth={1.9} />, active: true },
     { name: 'Cursor', bg: 'linear-gradient(180deg,#3b82f6,#1d4ed8)', icon: <Code2 className="w-6 h-6 text-white" strokeWidth={1.9} />, active: true },
-    { name: 'FinderActions', bg: '#ffffff', icon: <img src="/app-icon.png" alt="" className="w-[40px] h-[40px] object-contain" />, active: true },
+    { name: 'FinderAction', bg: '#ffffff', icon: <img src="/app-icon.png" alt="" className="w-[40px] h-[40px] object-contain" />, active: true },
   ];
 
   return (
@@ -192,7 +192,7 @@ export const FinderInteractiveMockup: React.FC<FinderInteractiveMockupProps> = (
                           <img src="/app-icon.png" alt="" className="w-8 h-8 rounded-[7px] object-contain shrink-0" />
                           <div className="min-w-0">
                             <div className="text-[12.5px] font-semibold leading-tight">
-                              FinderActions
+                              FinderAction
                             </div>
                             <div className="text-[13px] text-[#3f3f46] truncate mt-0.5">
                               {t.toastFeedback[toastKey]}

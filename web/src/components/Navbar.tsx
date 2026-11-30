@@ -51,7 +51,7 @@ export const Navbar: React.FC<NavbarProps> = ({
           className="flex items-center gap-2.5 text-[16px] font-semibold tracking-tight text-[var(--color-ink)] shrink-0"
         >
           <ShojiMark className="w-[26px] h-[26px]" />
-          <span>FinderActions</span>
+          <span>FinderAction</span>
         </a>
 
         <nav className="hidden md:flex items-center gap-7">
@@ -65,7 +65,7 @@ export const Navbar: React.FC<NavbarProps> = ({
             </a>
           ))}
           <a
-            href="https://github.com/tdawn0-0/FinderActions"
+            href="https://github.com/tdawn0-0/finderaction"
             target="_blank"
             rel="noopener noreferrer"
             className="text-[14.5px] text-[var(--color-ink-2)] hover:text-[var(--color-ink)] transition-colors"
@@ -128,7 +128,7 @@ export const Navbar: React.FC<NavbarProps> = ({
             </a>
           ))}
           <a
-            href="https://github.com/tdawn0-0/FinderActions"
+            href="https://github.com/tdawn0-0/finderaction"
             target="_blank"
             rel="noopener noreferrer"
             className="py-2 text-[15px] text-[var(--color-ink-2)] hover:text-[var(--color-ink)]"

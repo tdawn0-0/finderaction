@@ -1,4 +1,4 @@
-# FinderActions
+# FinderAction
 
 Open-source **Finder right-click actions** for macOS.
 
@@ -20,7 +20,7 @@ Open-source **Finder right-click actions** for macOS.
 ./Scripts/test.sh         # run the Swift test suite
 ```
 
-`dev.sh` generates `FinderActions.xcodeproj` from `project.yml`; treat the YAML file as the source of truth. You can then open the project in Xcode and run the **FinderActions** scheme.
+`dev.sh` generates `FinderActions.xcodeproj` from `project.yml`; treat the YAML file as the source of truth. You can then open the project in Xcode and run the **FinderAction** scheme.
 The build also verifies that the Host binary does not link SwiftUI.
 
 ## Release outside the Mac App Store
@@ -39,7 +39,7 @@ Copy the built `FinderActions.app` to `/Applications` for everyday use (helps Fi
 On first launch, use the setup guide to add `/Applications/FinderActions.app` in
 **System Settings → Privacy & Security → Full Disk Access**. This lets actions
 work with protected locations without repeatedly selecting the same folders.
-FinderActions can open the correct settings page and reveal its app bundle, but
+FinderAction can open the correct settings page and reveal its app bundle, but
 macOS requires you to add and enable the app yourself.
 
 ### Headless check
@@ -48,7 +48,7 @@ macOS requires you to add and enable the app yourself.
 # Same load path as the GUI — prints seeded action ids
 open -W -a /path/to/FinderActions.app --args --dump-actions
 # or after build:
-./build/DerivedData/Debug/Build/Products/Debug/FinderActions.app/Contents/MacOS/FinderActions --dump-actions
+./build/DerivedData/Debug/Build/Products/Debug/FinderActions.app/Contents/MacOS/FinderAction --dump-actions
 ```
 
 ### Core tests & shell harness
@@ -60,8 +60,8 @@ swift run ShellExecHarness /tmp/shell-exec.log
 
 ## Enable the Finder extension
 
-1. Launch **FinderActions** (menu bar hammer icon).
-2. Open **System Settings → Privacy & Security → Extensions → Added Extensions** (wording varies by macOS version) and enable **FinderActions**.
+1. Launch **FinderAction** (menu bar hammer icon).
+2. Open **System Settings → Privacy & Security → Extensions → Added Extensions** (wording varies by macOS version) and enable **FinderAction**.
 3. Right-click a file or folder in Finder.
 
 ### If the menu never appears (Sequoia+)

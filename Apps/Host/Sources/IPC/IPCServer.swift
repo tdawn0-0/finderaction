@@ -137,7 +137,7 @@ final class IPCServer {
 
     private func notify(result: ExecResult, actionId: String, actionName: String) {
         guard appState.notificationsEnabled && appState.notificationMode.shouldNotify(success: result.success) else { return }
-        let title = result.success ? "FinderActions" : String(localized: "FinderActions failed")
+        let title = result.success ? "FinderAction" : String(localized: "FinderAction failed")
         let body = "\(actionName): \(result.summary)"
         let playFailureSound = !result.success
 
@@ -178,7 +178,7 @@ enum SnapshotPublisher {
         }
 
         guard let chunks = SnapshotTransport.chunks(json) else {
-            NSLog("FinderActions snapshot exceeds supported transport budget")
+            NSLog("FinderAction snapshot exceeds supported transport budget")
             return
         }
         let batchId = UUID().uuidString

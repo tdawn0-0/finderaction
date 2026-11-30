@@ -51,7 +51,7 @@ Local-only communication between Host and FinderSync.
 
 Menu degradation uses **live** Host process presence (`isHostRunning()`), not the cached snapshot’s `hostRunning` flag (which stays true after Host quits).
 
-When Host is down the menu shows “Host not running” + “Open FinderActions”.
+When Host is down the menu shows “Host not running” + “Open FinderAction”.
 
 On action click (`ExecuteDelivery.plan`):
 

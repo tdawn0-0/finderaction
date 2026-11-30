@@ -23,7 +23,7 @@
 	<key>LSUIElement</key>
 	<true/>
 	<key>NSAppleEventsUsageDescription</key>
-	<string>FinderActions sends commands to terminal applications when you test a terminal action.</string>
+	<string>FinderAction sends commands to terminal applications when you test a terminal action.</string>
 	<key>NSPrincipalClass</key>
 	<string>NSApplication</string>
 </dict>

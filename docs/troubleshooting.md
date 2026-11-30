@@ -3,7 +3,7 @@
 ## Right-click menu missing
 
 1. Confirm Host is running (menu bar icon).
-2. System Settings → enable the FinderActions Finder extension.
+2. System Settings → enable the FinderAction Finder extension.
 3. `pluginkit -m -i com.finderactions.host.FinderSync` — is it listed?
 4. Re-register:
 
@@ -37,7 +37,7 @@ If an old sandboxed build was used, remove it. This project’s Host has `ENABLE
 ## Reset config
 
 ```bash
-rm -rf "$HOME/Library/Application Support/FinderActions"
+rm -rf "$HOME/Library/Application Support/FinderAction"
 # Relaunch Host to re-seed defaults
 ```
 
@@ -63,7 +63,7 @@ and duration. Older log rows remain readable even when they lack those fields. I
 Notification clicks open the associated logs when macOS delivers them.
 
 A long-running command may still be running when no notification appears. Check
-Recent Activity before running it again. FinderActions does not promise to cancel
+Recent Activity before running it again. FinderAction does not promise to cancel
 all descendant processes, undo file changes or automatically retry failed scripts.
 Production IPC remains distributed notifications; these workflow changes do not
 add authenticated transport.

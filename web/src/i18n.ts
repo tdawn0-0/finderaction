@@ -9,11 +9,11 @@ export const translations = {
       guide: 'Install',
       faq: 'FAQ',
       github: 'GitHub',
-      download: 'Get FinderActions',
+      download: 'Get FinderAction',
     },
     hero: {
       badgeNew: 'v1.0.5',
-      badgeText: 'FinderActions 1.0.5: built-in Finder Cut & Move Here',
+      badgeText: 'FinderAction 1.0.5: built-in Finder Cut & Move Here',
       titleLead: 'Your Finder,',
       titleMuted: 'right-click',
       titleEnd: 'scripted.',
@@ -66,7 +66,7 @@ export const translations = {
     how: {
       eyebrow: 'How it works',
       titleDark: 'You write a plain script.',
-      titleMuted: 'FinderActions puts it in the menu.',
+      titleMuted: 'FinderAction puts it in the menu.',
       copy: 'Copy',
       copied: 'Copied',
       pathNote: '~/Library/Application Support/FinderActions',
@@ -141,9 +141,9 @@ export const translations = {
     compare: {
       eyebrow: 'Compare',
       titleDark: 'macOS has Quick Actions.',
-      titleMuted: 'FinderActions keeps them fast and plain.',
-      lede: 'Automator and Shortcuts wrap scripts inside proprietary workflows. Electron launchers stay resident at hundreds of megabytes. FinderActions pairs a tiny AppKit host with a thin FinderSync extension.',
-      headers: ['Capability', 'FinderActions', 'Automator / Shortcuts', 'Sandboxed Menu Apps', 'Electron Launchers'],
+      titleMuted: 'FinderAction keeps them fast and plain.',
+      lede: 'Automator and Shortcuts wrap scripts inside proprietary workflows. Electron launchers stay resident at hundreds of megabytes. FinderAction pairs a tiny AppKit host with a thin FinderSync extension.',
+      headers: ['Capability', 'FinderAction', 'Automator / Shortcuts', 'Sandboxed Menu Apps', 'Electron Launchers'],
       rows: [
         {
           topic: 'One-click Cut, Copy Path & Terminal',
@@ -198,12 +198,12 @@ export const translations = {
         {
           num: '01',
           title: 'Move to /Applications',
-          desc: 'Download the notarized DMG or ZIP from GitHub Releases and drag FinderActions into /Applications.',
+          desc: 'Download the notarized DMG or ZIP from GitHub Releases and drag FinderAction into /Applications.',
         },
         {
           num: '02',
           title: 'Enable in System Settings',
-          desc: 'Open System Settings → General → Login Items & Extensions → Finder and toggle FinderActions on.',
+          desc: 'Open System Settings → General → Login Items & Extensions → Finder and toggle FinderAction on.',
         },
         {
           num: '03',
@@ -223,12 +223,12 @@ export const translations = {
       githubIssues: 'GitHub Issues →',
       items: [
         {
-          q: 'Which Macs does FinderActions work on?',
+          q: 'Which Macs does FinderAction work on?',
           a: 'Any Apple Silicon or Intel Mac running macOS 15 Sequoia or later.',
         },
         {
           q: 'Why is the Host process non-sandboxed?',
-          a: 'Mac App Store sandboxing prevents invoking developer CLI tools like git, ffmpeg, jq, or Homebrew binaries without repetitive folder-permission bookmark prompts. FinderActions signs the Host with Apple Developer ID and Hardened Runtime and notarizes every release with Apple.',
+          a: 'Mac App Store sandboxing prevents invoking developer CLI tools like git, ffmpeg, jq, or Homebrew binaries without repetitive folder-permission bookmark prompts. FinderAction signs the Host with Apple Developer ID and Hardened Runtime and notarizes every release with Apple.',
         },
         {
           q: 'Can I write actions in Python, Node.js, or AppleScript?',
@@ -243,7 +243,7 @@ export const translations = {
           a: 'Only when your custom scripts read or write inside macOS protected folders (Desktop, Documents, Downloads, external drives) without interactive prompts.',
         },
         {
-          q: 'Does FinderActions send any data anywhere?',
+          q: 'Does FinderAction send any data anywhere?',
           a: 'No. Everything runs locally on your Mac. Neither Host, Settings, nor FinderSync makes network requests.',
         },
       ],
@@ -251,7 +251,7 @@ export const translations = {
     closing: {
       titleDark: 'Ready for a faster Finder?',
       sub: 'Every script, terminal, and editor one right-click away. Free forever under MIT.',
-      cta: 'Download FinderActions',
+      cta: 'Download FinderAction',
       meta: 'Notarized by Apple · Universal binary · macOS 15 Sequoia or later',
     },
     footer: {
@@ -273,7 +273,7 @@ export const translations = {
     },
     hero: {
       badgeNew: 'v1.0.5',
-      badgeText: 'FinderActions 1.0.5：新增访达右键「剪切」与「移动到此处」',
+      badgeText: 'FinderAction 1.0.5：新增访达右键「剪切」与「移动到此处」',
       titleLead: '你的访达，',
       titleMuted: '右键动作',
       titleEnd: '随手脚本化。',
@@ -401,9 +401,9 @@ export const translations = {
     compare: {
       eyebrow: 'Compare',
       titleDark: '系统自带快速操作，',
-      titleMuted: 'FinderActions 让它更快更纯粹。',
-      lede: 'Automator 与快捷指令把脚本锁在私有工作流包中；Electron 启动器常驻动辄占用数百 MB 内存。FinderActions 用不到 10 MB 的纯原生 AppKit 进程配对极薄沙盒扩展。',
-      headers: ['能力维度', 'FinderActions', 'Automator / 快捷指令', '沙盒右键工具', 'Electron 启动器'],
+      titleMuted: 'FinderAction 让它更快更纯粹。',
+      lede: 'Automator 与快捷指令把脚本锁在私有工作流包中；Electron 启动器常驻动辄占用数百 MB 内存。FinderAction 用不到 10 MB 的纯原生 AppKit 进程配对极薄沙盒扩展。',
+      headers: ['能力维度', 'FinderAction', 'Automator / 快捷指令', '沙盒右键工具', 'Electron 启动器'],
       rows: [
         {
           topic: '一键剪切、复制路径与打开终端',
@@ -458,12 +458,12 @@ export const translations = {
         {
           num: '01',
           title: '拖入 /Applications',
-          desc: '下载经苹果公证的 DMG 或 ZIP 安装包，将 FinderActions 拖入 /Applications。',
+          desc: '下载经苹果公证的 DMG 或 ZIP 安装包，将 FinderAction 拖入 /Applications。',
         },
         {
           num: '02',
           title: '启用访达扩展',
-          desc: '打开「系统设置 → 通用 → 登录项与扩展 → 访达」，开启 FinderActions 开关。',
+          desc: '打开「系统设置 → 通用 → 登录项与扩展 → 访达」，开启 FinderAction 开关。',
         },
         {
           num: '03',
@@ -488,7 +488,7 @@ export const translations = {
         },
         {
           q: '为什么常驻 Host 进程没有启用沙盒？',
-          a: 'Mac App Store 沙盒会阻止调用 git、ffmpeg、jq 或 Homebrew 等命令行工具，或者在每次访问新目录时反复弹出授权框。FinderActions 采用 Developer ID 签名、Hardened Runtime 与 Apple 官方公证，兼顾系统安全验证与无感执行。',
+          a: 'Mac App Store 沙盒会阻止调用 git、ffmpeg、jq 或 Homebrew 等命令行工具，或者在每次访问新目录时反复弹出授权框。FinderAction 采用 Developer ID 签名、Hardened Runtime 与 Apple 官方公证，兼顾系统安全验证与无感执行。',
         },
         {
           q: '支持使用 Python、Node.js 或 AppleScript 编写动作吗？',
@@ -503,7 +503,7 @@ export const translations = {
           a: '非必须。仅当你的自定义脚本需要无弹窗读写桌面、文稿、下载或外置硬盘等受保护目录时，才建议在系统设置中开启。',
         },
         {
-          q: 'FinderActions 会联网或上传数据吗？',
+          q: 'FinderAction 会联网或上传数据吗？',
           a: '完全不会。Host、Settings 与 FinderSync 均不包含任何联网或统计代码，所有配置与日志仅保存在本地。',
         },
       ],
@@ -511,7 +511,7 @@ export const translations = {
     closing: {
       titleDark: '准备好让访达右键更顺手了吗？',
       sub: '你的终端、编辑器与自动化脚本，只需一次右键。MIT 开源，永久免费。',
-      cta: '免费下载 FinderActions',
+      cta: '免费下载 FinderAction',
       meta: 'Apple 官方公证 · 通用二进制 · 支持 macOS 15 Sequoia 及以上',
     },
     footer: {

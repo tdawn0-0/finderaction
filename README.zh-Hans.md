@@ -1,4 +1,4 @@
-# FinderActions
+# FinderAction
 
 开源的 macOS **Finder 自定义右键菜单**。
 
@@ -20,7 +20,7 @@
 ./Scripts/test.sh  # 运行 Swift 测试
 ```
 
-`dev.sh` 根据 `project.yml` 生成 `FinderActions.xcodeproj`，因此 YAML 是工程配置的唯一事实来源。之后也可以用 Xcode 打开工程并运行 **FinderActions** scheme。
+`dev.sh` 根据 `project.yml` 生成 `FinderActions.xcodeproj`，因此 YAML 是工程配置的唯一事实来源。之后也可以用 Xcode 打开工程并运行 **FinderAction** scheme。
 构建还会强制检查 Host 二进制没有链接 SwiftUI。
 
 ## Mac App Store 之外发布
@@ -39,7 +39,7 @@
 ### 无界面检查
 
 ```bash
-./build/DerivedData/Debug/Build/Products/Debug/FinderActions.app/Contents/MacOS/FinderActions --dump-actions
+./build/DerivedData/Debug/Build/Products/Debug/FinderActions.app/Contents/MacOS/FinderAction --dump-actions
 ```
 
 ### 单元测试与 Shell 路径 harness
@@ -51,8 +51,8 @@ swift run ShellExecHarness /tmp/shell-exec.log
 
 ## 启用 Finder 扩展
 
-1. 启动 **FinderActions**（菜单栏锤子图标）。
-2. **系统设置 → 隐私与安全性 → 扩展 → 已添加的扩展**（不同系统版本文案可能不同），启用 FinderActions。
+1. 启动 **FinderAction**（菜单栏锤子图标）。
+2. **系统设置 → 隐私与安全性 → 扩展 → 已添加的扩展**（不同系统版本文案可能不同），启用 FinderAction。
 3. 在 Finder 中右键文件/文件夹。
 
 ### 菜单不出现时（Sequoia+）

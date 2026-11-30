@@ -55,7 +55,7 @@ export const Footer: React.FC<FooterProps> = ({ lang }) => {
         <div className="container-page flex flex-col sm:flex-row items-center justify-between gap-4 text-[13.5px] text-[var(--color-ink-3)]">
           <div className="flex items-center gap-2.5">
             <ShojiMark className="w-[22px] h-[22px]" />
-            <span className="font-semibold text-[var(--color-ink)]">FinderActions</span>
+            <span className="font-semibold text-[var(--color-ink)]">FinderAction</span>
             <span>·</span>
             <span>MIT License</span>
           </div>
@@ -65,7 +65,7 @@ export const Footer: React.FC<FooterProps> = ({ lang }) => {
               {t.docs}
             </a>
             <a
-              href="https://github.com/tdawn0-0/FinderActions"
+              href="https://github.com/tdawn0-0/finderaction"
               target="_blank"
               rel="noopener noreferrer"
               className="hover:text-[var(--color-ink)] transition-colors"

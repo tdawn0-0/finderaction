@@ -41,7 +41,7 @@ final class SettingsHelperLauncher {
     private func presentLaunchError(_ message: String) {
         let alert = NSAlert()
         alert.alertStyle = .critical
-        alert.messageText = "Unable to Open FinderActions Settings"
+        alert.messageText = "Unable to Open FinderAction Settings"
         alert.informativeText = message
         alert.runModal()
     }

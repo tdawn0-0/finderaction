@@ -1,4 +1,4 @@
-# FinderActions website
+# FinderAction website
 
 The promotional site uses React, TypeScript, Vite and Cloudflare Workers static
 assets. Node **24** is the supported project baseline, selected in `.nvmrc` and
