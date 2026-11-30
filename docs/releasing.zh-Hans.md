@@ -99,7 +99,7 @@ build/releases/<version>-<build>-<timestamp>/
 
 ---
 
-## 4. 宣传网站部署 (finderactions.jyeu.xyz)
+## 4. 宣传网站部署 (finderaction.jyeu.xyz)
 
 宣传网页位于 `web/` 目录，采用 Vite + React 19 + Tailwind CSS v4 架构，部署在 **Cloudflare Workers with Static Assets** 平台。
 
@@ -117,7 +117,7 @@ npm run deploy
 **部署机制说明：**
 1. 构建前端产物：`tsc -b && vite build`，编译生成静态资源（`dist/client/`）与 Worker 脚本（`dist/finderactions/`）。
 2. 调用 `wrangler deploy` 上传资源至 Cloudflare 全球 CDN。
-3. `wrangler.jsonc` 中已预置路由规则，请求将自动映射至 `finderactions.jyeu.xyz`，并支持 SPA 页面回退路由与双语实时渲染。
+3. `wrangler.jsonc` 中已预置路由规则，请求将自动映射至 `finderaction.jyeu.xyz`，并支持 SPA 页面回退路由与双语实时渲染。
 
 ---
 

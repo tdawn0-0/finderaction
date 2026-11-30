@@ -101,7 +101,7 @@ If you already have a built `FinderActions.app` and only want to create or recre
 
 ## 4. Promotional Web Deployment
 
-The landing page in `web/` is powered by Vite, React 19, Tailwind CSS v4, and deployed directly to **Cloudflare Workers with Static Assets** bound to custom domain `finderactions.jyeu.xyz`.
+The landing page in `web/` is powered by Vite, React 19, Tailwind CSS v4, and deployed directly to **Cloudflare Workers with Static Assets** bound to custom domain `finderaction.jyeu.xyz`.
 
 ### One-Click Script
 ```bash
@@ -118,7 +118,7 @@ What this does:
 1. Compiles production assets: `tsc -b && vite build`.
 2. Static assets are placed in `dist/client/` and Worker entry in `dist/finderactions/`.
 3. `wrangler deploy` syncs the assets to Cloudflare Workers edge network with Single Page Application routing (`not_found_handling: "single-page-application"`).
-4. Routes traffic through `finderactions.jyeu.xyz` with automatic TLS/SSL and global CDN caching.
+4. Routes traffic through `finderaction.jyeu.xyz` with automatic TLS/SSL and global CDN caching.
 
 ---
 

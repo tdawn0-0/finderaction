@@ -18,7 +18,7 @@ fi
 
 echo "=========================================="
 echo " Deploying FinderActions Promotional Web  "
-echo " Target Domain: finderactions.jyeu.xyz    "
+echo " Target Domain: finderaction.jyeu.xyz    "
 echo "=========================================="
 
 cd "$WEB_DIR"
@@ -37,12 +37,12 @@ npx wrangler deploy
 echo
 echo "=========================================="
 echo "✓ Web Deployment Complete!"
-echo "Live URL: https://finderactions.jyeu.xyz"
+echo "Live URL: https://finderaction.jyeu.xyz"
 echo "=========================================="
 
 # Optional verification
 if command -v curl >/dev/null 2>&1; then
   echo "Verifying live response..."
-  HTTP_CODE="$(curl -s -o /dev/null -w "%{http_code}" https://finderactions.jyeu.xyz || echo "000")"
+  HTTP_CODE="$(curl -s -o /dev/null -w "%{http_code}" https://finderaction.jyeu.xyz || echo "000")"
   echo "HTTP Status: $HTTP_CODE"
 fi
