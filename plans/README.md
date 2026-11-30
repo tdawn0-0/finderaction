@@ -46,13 +46,13 @@ must never mean the proposed feature or authenticated transport has shipped.
 
 ### Execution verification — 2026-11-06
 
-Release published: [v1.0.3](https://github.com/tdawn0-0/FinderActions/releases/tag/v1.0.3),
+Release published: [v1.0.3](https://github.com/tdawn0-0/finderaction/releases/tag/v1.0.3),
 build 4, tag commit `201ace1`. ZIP/DMG and SHA-256 files uploaded; Apple notarization
 Accepted for both app and DMG, stapler and Gatekeeper verified. Website deployed
 successfully. Follow-up main `7f501db` fixes test scheduling races, isolates SwiftPM
 CI scratch directories, and uses identical explicit delegate initializer arguments
 to avoid the Xcode 16.4 compiler crash. Released tag/assets were not replaced.
-Final [remote CI](https://github.com/tdawn0-0/FinderActions/actions/runs/42229309104)
+Final remote CI in the former repository
 passed macOS (including Xcode 16.4 app build) and web jobs.
 
 

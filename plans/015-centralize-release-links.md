@@ -29,7 +29,7 @@ require hand-editing duplicated asset names. Do not guess a latest DMG asset URL
 ## Current state and conventions
 
 Hero.tsx:109 and GettingStarted.tsx:56 use
-`https://github.com/tdawn0-0/FinderActions/releases/download/v1.0.0/FinderActions-1.0.0.dmg`;
+`https://github.com/tdawn0-0/finderaction/releases/download/v1.0.0/FinderActions-1.0.0.dmg`;
 release-note anchors also use `/releases/tag/v1.0.0`. App Info.plist declares 1.0.2.
 These are plain React anchors with translated labels; preserve target/rel safety
 and the existing `lang` prop. This audit did not verify live GitHub assets.
@@ -78,7 +78,7 @@ Do not merge, push, publish, or commit to the user's branch without separate ins
 ### Step 1: Introduce one release destination
 
 Create release.ts exporting `latestReleaseURL` with the existing repository's
-`https://github.com/tdawn0-0/FinderActions/releases/latest` destination. Import it in
+`https://github.com/tdawn0-0/finderaction/releases/latest` destination. Import it in
 both sections for download/release-note anchors. Change DMG-filename labels to
 honest bilingual labels such as Download latest release / 下载最新版本; explain via
 label that the destination is a release page, not an immediate binary download.
@@ -98,7 +98,7 @@ the shared URL's host/repository/path. Verify live GitHub redirect/readiness wit
 read-only request if network is available, recording failure without inventing a
 published asset. No publishing is part of this plan.
 
-**Verify:** `npm --prefix web run check:release-links` (new) → exit 0; `curl -IL --max-time 30 https://github.com/tdawn0-0/FinderActions/releases/latest`
+**Verify:** `npm --prefix web run check:release-links` (new) → exit 0; `curl -IL --max-time 30 https://github.com/tdawn0-0/finderaction/releases/latest`
 → expected GitHub redirect to a release and successful final response, or explicitly
 record the environment/network limitation before marking external verification.
 
