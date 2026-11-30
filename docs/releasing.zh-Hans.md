@@ -115,7 +115,7 @@ npm run deploy
 ```
 
 **部署机制说明：**
-1. 构建前端产物：`tsc -b && vite build`，编译生成静态资源（`dist/client/`）与 Worker 脚本（`dist/finderactions/`）。
+1. 构建前端产物：`tsc -b && vite build`，编译生成静态资源（`dist/client/`）与 Worker 脚本（`dist/finderaction/`）。
 2. 调用 `wrangler deploy` 上传资源至 Cloudflare 全球 CDN。
 3. `wrangler.jsonc` 中已预置路由规则，请求将自动映射至 `finderaction.jyeu.xyz`，并支持 SPA 页面回退路由与双语实时渲染。
 

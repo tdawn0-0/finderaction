@@ -116,7 +116,7 @@ npm run deploy
 
 What this does:
 1. Compiles production assets: `tsc -b && vite build`.
-2. Static assets are placed in `dist/client/` and Worker entry in `dist/finderactions/`.
+2. Static assets are placed in `dist/client/` and Worker entry in `dist/finderaction/`.
 3. `wrangler deploy` syncs the assets to Cloudflare Workers edge network with Single Page Application routing (`not_found_handling: "single-page-application"`).
 4. Routes traffic through `finderaction.jyeu.xyz` with automatic TLS/SSL and global CDN caching.
 
