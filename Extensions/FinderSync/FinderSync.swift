@@ -29,37 +29,12 @@ final class FinderSync: FIFinderSync {
 
     override init() {
         super.init()
-        FIFinderSyncController.default().directoryURLs = Self.monitoredDirectoryURLs()
+        FIFinderSyncController.default().directoryURLs = [URL(fileURLWithPath: "/")]
         ipc.onSnapshot = { [weak self] snap in
             self?.snapshot = snap
         }
         ipc.start()
         snapshot = ipc.loadCachedSnapshot()
-    }
-
-    /// "/" does not cover File Provider locations (iCloud Drive, ~/Library/CloudStorage/*),
-    /// so list them explicitly. The sandboxed extension's home is its container,
-    /// so resolve the real home directory via the password database.
-    private static func monitoredDirectoryURLs() -> Set<URL> {
-        var urls: Set<URL> = [URL(fileURLWithPath: "/")]
-        guard let pw = getpwuid(getuid()), let dir = pw.pointee.pw_dir else { return urls }
-        let home = URL(fileURLWithPath: String(cString: dir), isDirectory: true)
-
-        urls.insert(home.appendingPathComponent("Library/Mobile Documents/com~apple~CloudDocs", isDirectory: true))
-        // With iCloud "Desktop & Documents" on, these are File Provider domains too.
-        for name in ["Documents", "Desktop"] {
-            urls.insert(home.appendingPathComponent(name, isDirectory: true))
-        }
-
-        let cloudStorage = home.appendingPathComponent("Library/CloudStorage", isDirectory: true)
-        urls.insert(cloudStorage)
-        let providers = (try? FileManager.default.contentsOfDirectory(
-            at: cloudStorage,
-            includingPropertiesForKeys: nil,
-            options: [.skipsHiddenFiles]
-        )) ?? []
-        urls.formUnion(providers)
-        return urls
     }
 
     // MARK: - Primary menu
