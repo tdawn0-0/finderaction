@@ -35,6 +35,29 @@
 	<string>FinderAction sends commands to terminal applications when you run a terminal action.</string>
 	<key>NSHumanReadableCopyright</key>
 	<string>Copyright © FinderAction contributors. MIT License.</string>
+	<key>NSServices</key>
+	<array>
+		<dict>
+			<key>NSMenuItem</key>
+			<dict>
+				<key>default</key>
+				<string>FinderAction</string>
+			</dict>
+			<key>NSMessage</key>
+			<string>showActions</string>
+			<key>NSPortName</key>
+			<string>FinderAction</string>
+			<key>NSRequiredContext</key>
+			<dict>
+				<key>NSApplicationIdentifier</key>
+				<string>com.apple.finder</string>
+			</dict>
+			<key>NSSendTypes</key>
+			<array>
+				<string>NSFilenamesPboardType</string>
+			</array>
+		</dict>
+	</array>
 	<key>NSPrincipalClass</key>
 	<string>NSApplication</string>
 </dict>

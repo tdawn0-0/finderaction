@@ -43,6 +43,7 @@
 		AE4013674045AAD367BCE30D /* AppState.swift in Sources */ = {isa = PBXBuildFile; fileRef = F41B8FBA0CA7319CEB69B3DE /* AppState.swift */; };
 		B7123785A9C9AD95800B5D44 /* BundledActions in Resources */ = {isa = PBXBuildFile; fileRef = F414D005950D759ED9F3E9C7 /* BundledActions */; };
 		BA9DF81A35E6E1E78BE1077C /* FinderActionsCore in Frameworks */ = {isa = PBXBuildFile; productRef = 1C567E8C0115EAD1B54919C2 /* FinderActionsCore */; };
+		BE2AB77F289847643E4CF913 /* FinderServiceProvider.swift in Sources */ = {isa = PBXBuildFile; fileRef = 39FE8ADDC0666A67B98147C5 /* FinderServiceProvider.swift */; };
 		CD6AD28EAB69338F55C93119 /* FinderActionsCore in Frameworks */ = {isa = PBXBuildFile; productRef = A11D449A768675EF447F82DC /* FinderActionsCore */; };
 		D3D84729D1E8055DC7013713 /* GeneralSettingsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 36488ADF7113F067ED64522A /* GeneralSettingsView.swift */; };
 		D401C9755F6F6A24A23081CD /* FinderActionsSettings.app in Embed Dependencies */ = {isa = PBXBuildFile; fileRef = 4B7272FDFC4D7C9030BA26CF /* FinderActionsSettings.app */; settings = {ATTRIBUTES = (CodeSignOnCopy, RemoveHeadersOnCopy, ); }; };
@@ -104,6 +105,7 @@
 		1365BEA5F34DC51401B1C5BC /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
 		1C28DE75EA01B130D0307790 /* FinderSync.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = FinderSync.framework; path = System/Library/Frameworks/FinderSync.framework; sourceTree = SDKROOT; };
 		36488ADF7113F067ED64522A /* GeneralSettingsView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GeneralSettingsView.swift; sourceTree = "<group>"; };
+		39FE8ADDC0666A67B98147C5 /* FinderServiceProvider.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FinderServiceProvider.swift; sourceTree = "<group>"; };
 		3C0CA36B23AB76C0A0A2602A /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist; path = Info.plist; sourceTree = "<group>"; };
 		3E4DE01F1815B1970780D836 /* ActionsSettingsView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ActionsSettingsView.swift; sourceTree = "<group>"; };
 		49125CAE942DD5821D483D90 /* ActionTransferView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ActionTransferView.swift; sourceTree = "<group>"; };
@@ -194,6 +196,7 @@
 			isa = PBXGroup;
 			children = (
 				BC554E3AB2D3655752F79BE9 /* AppDelegate.swift */,
+				39FE8ADDC0666A67B98147C5 /* FinderServiceProvider.swift */,
 				68390FB08D84B31124DE28E1 /* HostRuntimeState.swift */,
 				4B4872A5DDB6A1673B1067DE /* SettingsHelperLauncher.swift */,
 				4C3603FD712481486FC01F45 /* StatusMenuController.swift */,
@@ -568,6 +571,7 @@
 				309B6E685BC1EFDF40A36F0F /* AppDelegate.swift in Sources */,
 				047A61D80D45D4B1E51ADC9F /* AppPreferences.swift in Sources */,
 				6BCA8CFD73B8E4045AB43441 /* ExecLogStore.swift in Sources */,
+				BE2AB77F289847643E4CF913 /* FinderServiceProvider.swift in Sources */,
 				DBCE7CD6EF9009A1F7F93422 /* HostRuntimeState.swift in Sources */,
 				ED5C0D9E7BAFEEF73965B593 /* IPCServer.swift in Sources */,
 				40C439D7B4E3ED45BB70C86B /* SettingsHelperLauncher.swift in Sources */,

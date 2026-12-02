@@ -12,6 +12,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate, UNUserNotificationCent
     private var ipcServer: IPCServer?
     private var statusMenuController: StatusMenuController?
     private var settingsLauncher: SettingsHelperLauncher?
+    private var serviceProvider: FinderServiceProvider?
 
     static func main() {
         let application = NSApplication.shared
@@ -40,6 +41,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate, UNUserNotificationCent
 
         startIPC()
         publishSnapshot()
+        startServices()
 
         DistributedNotificationCenter.default().post(
             name: Notification.Name(IPCConstants.hostReadyNotification),
@@ -97,6 +99,19 @@ final class AppDelegate: NSObject, NSApplicationDelegate, UNUserNotificationCent
         }
         server.start()
         ipcServer = server
+    }
+
+    private func startServices() {
+        let provider = FinderServiceProvider(
+            snapshot: { [appState] in SnapshotBuilder.build(from: appState.effectiveManifest, hostRunning: true) },
+            run: { [weak self] request in
+                guard let json = try? JSONCoding.encodeToString(request) else { return }
+                self?.ipcServer?.processJSON(json)
+            }
+        )
+        serviceProvider = provider
+        NSApp.servicesProvider = provider
+        NSUpdateDynamicServices()
     }
 
     private func publishSnapshot() {
