@@ -84,6 +84,29 @@ struct CutWorkflowTests {
         #expect(log.stderrTail?.contains("a.txt") == true)
     }
 
+    @Test func moveHereAfterItemsMovedElsewhereSucceedsAndClearsQueue() async throws {
+        let f = try fixture(); defer { try? FileManager.default.removeItem(at: f.root) }
+        let src = f.root.appendingPathComponent("src"), dst = f.root.appendingPathComponent("dst")
+        let elsewhere = f.root.appendingPathComponent("elsewhere")
+        try touch(src.appendingPathComponent("a.txt"))
+        try FileManager.default.createDirectory(at: dst, withIntermediateDirectories: true)
+        try FileManager.default.createDirectory(at: elsewhere, withIntermediateDirectories: true)
+        let file = src.appendingPathComponent("a.txt")
+
+        try await send(f, CutActions.cutActionId, [file.path], container: src.path, kind: .contextualMenuForItems)
+        // Finder's native Option-Command-V moves the items behind the Host's back.
+        try FileManager.default.moveItem(at: file, to: elsewhere.appendingPathComponent("a.txt"))
+        try await send(f, CutActions.moveHereActionId, [dst.path], container: dst.path, kind: .contextualMenuForContainer)
+
+        #expect(f.host.cutBuffer.isEmpty)
+        let log = try #require(f.host.logStore.recent().first)
+        #expect(log.success)
+        #expect(log.summary == String(localized: "Cut items were already moved or deleted"))
+        #expect(FileManager.default.fileExists(atPath: elsewhere.appendingPathComponent("a.txt").path))
+        #expect(!FileManager.default.fileExists(atPath: dst.appendingPathComponent("a.txt").path))
+        #expect(f.snapshots.withLock { $0 } == 2)
+    }
+
     @Test func clearEmptiesQueueAndRepublishes() async throws {
         let f = try fixture(); defer { try? FileManager.default.removeItem(at: f.root) }
         let file = f.root.appendingPathComponent("a.txt"); try touch(file)

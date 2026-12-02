@@ -104,8 +104,9 @@ folder window, to get **Move Here (N)** and **Clear Cut**.
 
 Moving never overwrites: an item whose name already exists at the destination is
 skipped, stays in the cut queue, and is named in the logs. Items that moved, were
-already in place, or no longer exist leave the queue. A folder cannot be moved into
-itself. Turn the feature off in **Settings → General → Right-Click Cut & Move Here**.
+already in place, or no longer exist leave the queue. If you already moved the items
+with Finder's Option-Command-V, Move Here simply clears the queue without reporting an
+error. A folder cannot be moved into itself. Turn the feature off in **Settings → General → Right-Click Cut & Move Here**.
 
 Before moving, FinderAction asks "Move N items to …?". Requests from Finder are not
 authenticated yet (see [ADR 0001](docs/adr/0001-authenticated-host-ipc.md)), so the

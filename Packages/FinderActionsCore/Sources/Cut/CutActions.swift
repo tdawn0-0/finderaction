@@ -171,8 +171,10 @@ public struct CutMoveResult: Sendable, Equatable {
         Set(movedPaths + alreadyInDestinationPaths + missingPaths)
     }
 
+    /// Missing items are not failures: they were moved or deleted elsewhere (for example
+    /// with Finder's own Option-Command-V) and simply leave the queue.
     public var isSuccess: Bool {
-        conflictPaths.isEmpty && missingPaths.isEmpty && invalidDestinationPaths.isEmpty && failedItems.isEmpty
+        conflictPaths.isEmpty && invalidDestinationPaths.isEmpty && failedItems.isEmpty
     }
 }
 

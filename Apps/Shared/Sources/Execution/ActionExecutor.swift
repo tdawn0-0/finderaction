@@ -165,7 +165,8 @@ public final class ActionExecutor: @unchecked Sendable {
     private func cutMoveExecResult(_ result: CutMoveResult) -> ExecResult {
         let moved = Int64(result.movedPaths.count)
         let conflicts = Int64(result.conflictPaths.count)
-        let failures = Int64(result.failedItems.count + result.invalidDestinationPaths.count + result.missingPaths.count)
+        let failures = Int64(result.failedItems.count + result.invalidDestinationPaths.count)
+        let gone = Int64(result.missingPaths.count)
         let summary: String
         if failures > 0 {
             summary = moved > 0
@@ -177,6 +178,8 @@ public final class ActionExecutor: @unchecked Sendable {
                 : String.localizedStringWithFormat(NSLocalizedString("Skipped %lld item(s) due to name conflict", comment: ""), conflicts)
         } else if moved > 0 {
             summary = String.localizedStringWithFormat(NSLocalizedString("Moved %lld item(s)", comment: ""), moved)
+        } else if gone > 0 && result.alreadyInDestinationPaths.isEmpty {
+            summary = String(localized: "Cut items were already moved or deleted")
         } else {
             summary = String(localized: "Already in destination")
         }
@@ -184,7 +187,7 @@ public final class ActionExecutor: @unchecked Sendable {
         func name(_ path: String) -> String { (path as NSString).lastPathComponent }
         var lines: [String] = []
         lines += result.conflictPaths.map { "Name conflict (not overwritten): \(name($0))" }
-        lines += result.missingPaths.map { "Missing: \(name($0))" }
+        lines += result.missingPaths.map { "No longer at cut location: \(name($0))" }
         lines += result.invalidDestinationPaths.map { "Cannot move into itself: \(name($0))" }
         lines += result.failedItems.map { "Failed: \(name($0.path)) — \($0.reason)" }
         return ExecResult(

@@ -5519,6 +5519,23 @@
           }
         }
       }
+    },
+    "Cut items were already moved or deleted" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Cut items were already moved or deleted"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "剪切的项目已被移动或删除"
+          }
+        }
+      }
     }
   },
   "version" : "1.0"

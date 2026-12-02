@@ -152,7 +152,17 @@ struct CutFileMoverTests {
         let gone = root.appendingPathComponent("gone.txt").path
         let dst = root.appendingPathComponent("dst"); try FileManager.default.createDirectory(at: dst, withIntermediateDirectories: true)
         let result = CutFileMover.move(sources: [gone], toDirectory: dst.path)
-        #expect(result.missingPaths == [gone] && result.remainingPaths.isEmpty && result.completedPaths == [gone] && !result.isSuccess)
+        #expect(result.missingPaths == [gone] && result.remainingPaths.isEmpty && result.completedPaths == [gone] && result.isSuccess)
+    }
+
+    @Test func missingPlusConflictIsStillAFailure() throws {
+        let root = try makeRoot(); defer { try? FileManager.default.removeItem(at: root) }
+        let gone = root.appendingPathComponent("gone.txt").path
+        let file = root.appendingPathComponent("src/a.txt"); try write(file)
+        let dst = root.appendingPathComponent("dst"); try write(dst.appendingPathComponent("a.txt"))
+        let result = CutFileMover.move(sources: [gone, file.path], toDirectory: dst.path)
+        #expect(!result.isSuccess)
+        #expect(result.missingPaths.count == 1 && result.conflictPaths.count == 1)
     }
 
     @Test func invalidDestinationKeepsEverythingQueued() throws {
