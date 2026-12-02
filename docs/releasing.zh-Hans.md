@@ -65,36 +65,36 @@ FinderAction 支持通过官方开发者签名与公证的拖拽安装 DMG 镜�
 1. **自动化测试**：运行 Swift 单元测试（`./Scripts/test.sh`）。
 2. **生成 Xcode 工程**：基于 `project.yml` 自动生成干净的 `FinderActions.xcodeproj`。
 3. **Release Archive 归档**：使用 Developer ID 证书及安全时间戳编译 Release 归档。
-4. **Developer ID 导出**：导出最终的 `FinderActions.app`（包含宿主程序、Settings 辅助程序及 FinderSync 扩展）。
+4. **Developer ID 导出**：导出最终的 `FinderAction.app`（包含宿主程序、Settings 辅助程序及 FinderSync 扩展）。
 5. **Apple 公证（App）**：压缩并提交至苹果公证服务器（`xcrun notarytool submit`）。
 6. **装订公证票据**：执行 `xcrun stapler staple` 装订票据，并通过 `spctl` 验证 Gatekeeper 合规性。
-7. **生成发布 ZIP**：打包生成 `FinderActions-<version>-<build>.zip` 及 `.sha256` 校验和。
+7. **生成发布 ZIP**：打包生成 `FinderAction-<version>-<build>.zip` 及 `.sha256` 校验和。
 8. **制作并公证 DMG**：调用 `create-dmg` 生成带 `/Applications` 替身的安装界面，对 DMG 进行 Developer ID 二次签名，提交公证并装订票据，生成 `.dmg.sha256`。
 
 所有产物输出至带时间戳的独立目录：
 ```text
 build/releases/<version>-<build>-<timestamp>/
-├── FinderActions.xcarchive
-├── export/FinderActions.app
-├── FinderActions-<version>-<build>.zip
-├── FinderActions-<version>-<build>.zip.sha256
-├── FinderActions-<version>.dmg
-├── FinderActions-<version>.dmg.sha256
+├── FinderAction.xcarchive
+├── export/FinderAction.app
+├── FinderAction-<version>-<build>.zip
+├── FinderAction-<version>-<build>.zip.sha256
+├── FinderAction-<version>.dmg
+├── FinderAction-<version>.dmg.sha256
 ├── FinderActions.entitlements.plist
-├── FinderActionsSettings.entitlements.plist
+├── FinderActionSettings.entitlements.plist
 ├── FAFinderSync.entitlements.plist
 ├── notarization.json
 └── notarization-dmg.json
 ```
 
 ### 单独打包 DMG 镜像（`./Scripts/build-dmg.sh`）
-如果本地已有编译并公证好的 `FinderActions.app`，仅需制作或重新打包 DMG 镜像：
+如果本地已有编译并公证好的 `FinderAction.app`，仅需制作或重新打包 DMG 镜像：
 ```bash
-# 自动寻找最新编译好的 FinderActions.app 并生成 DMG：
+# 自动寻找最新编译好的 FinderAction.app 并生成 DMG：
 ./Scripts/build-dmg.sh
 
 # 或手动指定输入 App 路径与输出 DMG 路径：
-./Scripts/build-dmg.sh build/releases/.../export/FinderActions.app dist/FinderActions-1.0.0.dmg
+./Scripts/build-dmg.sh build/releases/.../export/FinderAction.app dist/FinderAction-1.0.0.dmg
 ```
 
 ---
@@ -137,10 +137,10 @@ npm run deploy
 3. 创建 GitHub Release 并上传资产：
    ```bash
    gh release create v1.0.0 \
-     build/releases/<version>-<build>-<timestamp>/FinderActions-1.0.0.dmg \
-     build/releases/<version>-<build>-<timestamp>/FinderActions-1.0.0.dmg.sha256 \
-     build/releases/<version>-<build>-<timestamp>/FinderActions-1.0.0-1.zip \
-     build/releases/<version>-<build>-<timestamp>/FinderActions-1.0.0-1.zip.sha256 \
+     build/releases/<version>-<build>-<timestamp>/FinderAction-1.0.0.dmg \
+     build/releases/<version>-<build>-<timestamp>/FinderAction-1.0.0.dmg.sha256 \
+     build/releases/<version>-<build>-<timestamp>/FinderAction-1.0.0-1.zip \
+     build/releases/<version>-<build>-<timestamp>/FinderAction-1.0.0-1.zip.sha256 \
      --title "FinderAction v1.0.0" \
      --notes "FinderAction 初始公开发布版本。"
    ```

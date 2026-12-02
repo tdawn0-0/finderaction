@@ -190,7 +190,7 @@ SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 PROJECT_ROOT="$(cd "$SCRIPT_DIR/.." && pwd)"
 ENV_FILE="$PROJECT_ROOT/.release.env"
 
-banner "FinderActions Developer ID setup"
+banner "FinderAction Developer ID setup"
 
 stage "Developer ID Application certificate"
 say "The release must be signed by a Developer ID Application certificate in your login Keychain."
@@ -222,7 +222,7 @@ fi
 stage "Notarization Keychain profile"
 say "The app-specific password is handed directly to notarytool and stored in macOS Keychain."
 open_url "https://account.apple.com/account/manage"
-step "Open Sign-In and Security → App-Specific Passwords and create a password for FinderActions notarization."
+step "Open Sign-In and Security → App-Specific Passwords and create a password for FinderAction notarization."
 ask NOTARY_PROFILE "Keychain profile name (recommended: FinderActions-notary):"
 NOTARY_PROFILE="${NOTARY_PROFILE:-FinderActions-notary}"
 if [[ ! "$NOTARY_PROFILE" =~ ^[A-Za-z0-9._-]+$ ]]; then

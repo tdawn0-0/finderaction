@@ -65,36 +65,36 @@ The script executes 8 automated stages:
 1. **Tests**: Runs Swift package unit tests (`./Scripts/test.sh`).
 2. **Xcode Project**: Regenerates `FinderActions.xcodeproj` cleanly via `xcodegen`.
 3. **Archive**: Compiles Release archive with Developer ID signing and secure timestamps.
-4. **Export**: Exports `FinderActions.app` with Developer ID distribution options.
+4. **Export**: Exports `FinderAction.app` with Developer ID distribution options.
 5. **App Notarization**: Submits app archive to Apple's Notary Service (`xcrun notarytool submit`).
 6. **Stapling**: Staples ticket (`xcrun stapler staple`) and validates Gatekeeper assessment (`spctl`).
-7. **ZIP Distribution**: Creates `FinderActions-<version>-<build>.zip` and `.sha256`.
-8. **DMG Installer**: Uses `create-dmg` to produce `FinderActions-<version>.dmg`, signs the DMG with Developer ID, submits DMG to Apple Notary Service, staples the ticket, and calculates `.sha256`.
+7. **ZIP Distribution**: Creates `FinderAction-<version>-<build>.zip` and `.sha256`.
+8. **DMG Installer**: Uses `create-dmg` to produce `FinderAction-<version>.dmg`, signs the DMG with Developer ID, submits DMG to Apple Notary Service, staples the ticket, and calculates `.sha256`.
 
 All artifacts are placed in an immutable timestamped directory:
 ```text
 build/releases/<version>-<build>-<timestamp>/
-├── FinderActions.xcarchive
-├── export/FinderActions.app
-├── FinderActions-<version>-<build>.zip
-├── FinderActions-<version>-<build>.zip.sha256
-├── FinderActions-<version>.dmg
-├── FinderActions-<version>.dmg.sha256
+├── FinderAction.xcarchive
+├── export/FinderAction.app
+├── FinderAction-<version>-<build>.zip
+├── FinderAction-<version>-<build>.zip.sha256
+├── FinderAction-<version>.dmg
+├── FinderAction-<version>.dmg.sha256
 ├── FinderActions.entitlements.plist
-├── FinderActionsSettings.entitlements.plist
+├── FinderActionSettings.entitlements.plist
 ├── FAFinderSync.entitlements.plist
 ├── notarization.json
 └── notarization-dmg.json
 ```
 
 ### Standalone DMG Packaging (`./Scripts/build-dmg.sh`)
-If you already have a built `FinderActions.app` and only want to create or recreate the DMG installer:
+If you already have a built `FinderAction.app` and only want to create or recreate the DMG installer:
 ```bash
 # Auto-detects latest built app and creates DMG in the same directory:
 ./Scripts/build-dmg.sh
 
 # Or specify custom paths:
-./Scripts/build-dmg.sh build/releases/.../export/FinderActions.app dist/FinderActions-1.0.0.dmg
+./Scripts/build-dmg.sh build/releases/.../export/FinderAction.app dist/FinderAction-1.0.0.dmg
 ```
 
 ---
@@ -138,10 +138,10 @@ What this does:
 3. Create GitHub Release:
    ```bash
    gh release create v1.0.0 \
-     build/releases/<version>-<build>-<timestamp>/FinderActions-1.0.0.dmg \
-     build/releases/<version>-<build>-<timestamp>/FinderActions-1.0.0.dmg.sha256 \
-     build/releases/<version>-<build>-<timestamp>/FinderActions-1.0.0-1.zip \
-     build/releases/<version>-<build>-<timestamp>/FinderActions-1.0.0-1.zip.sha256 \
+     build/releases/<version>-<build>-<timestamp>/FinderAction-1.0.0.dmg \
+     build/releases/<version>-<build>-<timestamp>/FinderAction-1.0.0.dmg.sha256 \
+     build/releases/<version>-<build>-<timestamp>/FinderAction-1.0.0-1.zip \
+     build/releases/<version>-<build>-<timestamp>/FinderAction-1.0.0-1.zip.sha256 \
      --title "FinderAction v1.0.0" \
      --notes "Initial public release of FinderActions."
    ```

@@ -44,8 +44,8 @@ spctl) [[ "$CASE" != gatekeeper || "${@: -1}" != *.dmg ]];;
 xcodebuild)
   if [[ "$1" == -exportArchive ]]; then
     while [[ "$1" != -exportPath ]]; do shift; done
-    mkdir -p "$2/FinderActions.app/Contents/PlugIns/FAFinderSync.appex" "$2/FinderActions.app/Contents/Helpers/FinderActionsSettings.app"
-    cp "$FIXTURE" "$2/FinderActions.app/Contents/Info.plist"
+    mkdir -p "$2/FinderAction.app/Contents/PlugIns/FAFinderSync.appex" "$2/FinderAction.app/Contents/Helpers/FinderActionSettings.app"
+    cp "$FIXTURE" "$2/FinderAction.app/Contents/Info.plist"
   fi;;
 ditto) touch "${@: -1}";;
 xcodegen|otool) :;;

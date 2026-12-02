@@ -46,6 +46,10 @@ final class FinderSync: FIFinderSync {
         let home = URL(fileURLWithPath: String(cString: dir), isDirectory: true)
 
         urls.insert(home.appendingPathComponent("Library/Mobile Documents/com~apple~CloudDocs", isDirectory: true))
+        // With iCloud "Desktop & Documents" on, these are File Provider domains too.
+        for name in ["Documents", "Desktop"] {
+            urls.insert(home.appendingPathComponent(name, isDirectory: true))
+        }
 
         let cloudStorage = home.appendingPathComponent("Library/CloudStorage", isDirectory: true)
         urls.insert(cloudStorage)
@@ -87,14 +91,14 @@ final class FinderSync: FIFinderSync {
     private func offlineMenu() -> NSMenu {
         let menu = NSMenu(title: "")
         let item = NSMenuItem(
-            title: String(localized: "FinderActions: Host not running"),
+            title: String(localized: "FinderAction: Host not running"),
             action: #selector(openHost(_:)),
             keyEquivalent: ""
         )
         menu.addItem(item)
 
         let open = NSMenuItem(
-            title: String(localized: "Open FinderActions"),
+            title: String(localized: "Open FinderAction"),
             action: #selector(openHost(_:)),
             keyEquivalent: ""
         )

@@ -15,12 +15,12 @@ final class SettingsHelperLauncher {
         Bundle.main.bundleURL
             .appendingPathComponent("Contents", isDirectory: true)
             .appendingPathComponent("Helpers", isDirectory: true)
-            .appendingPathComponent("FinderActionsSettings.app", isDirectory: true)
+            .appendingPathComponent("FinderActionSettings.app", isDirectory: true)
     }
 
     func open(_ mode: Mode) {
         guard FileManager.default.fileExists(atPath: helperURL.path) else {
-            presentLaunchError("The embedded Settings app is missing. Reinstall FinderActions.")
+            presentLaunchError("The embedded Settings app is missing. Reinstall FinderAction.")
             return
         }
 

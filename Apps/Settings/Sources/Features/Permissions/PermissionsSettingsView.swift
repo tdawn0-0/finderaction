@@ -6,7 +6,7 @@ struct PermissionsSettingsView: View {
     @State private var copiedCommands = false
 
     private static let resetCommands = """
-        pluginkit -a "/Applications/FinderActions.app/Contents/PlugIns/FAFinderSync.appex"
+        pluginkit -a "/Applications/FinderAction.app/Contents/PlugIns/FAFinderSync.appex"
         pluginkit -e use -i com.finderactions.host.FinderSync
         killall Finder
         """

@@ -26,7 +26,7 @@ xcodebuild \
   CODE_SIGNING_REQUIRED=NO \
   build
 
-APP_PATH="$DERIVED_DATA_PATH/Build/Products/Debug/FinderActions.app"
+APP_PATH="$DERIVED_DATA_PATH/Build/Products/Debug/FinderAction.app"
 bash "$SCRIPT_DIR/check-host-dependencies.sh" "$APP_PATH"
 
 echo "Debug app: $APP_PATH"

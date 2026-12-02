@@ -8,7 +8,7 @@
 4. Re-register:
 
 ```bash
-APP="/Applications/FinderActions.app"
+APP="/Applications/FinderAction.app"
 pluginkit -a "$APP/Contents/PlugIns/FAFinderSync.appex"
 pluginkit -e use -i com.finderactions.host.FinderSync
 killall Finder
@@ -18,7 +18,7 @@ killall Finder
 
 ## Host not running item only
 
-Launch FinderActions. On action click the extension also tries to launch Host once and retry.
+Launch FinderAction. On action click the extension also tries to launch Host once and retry.
 
 ## Action does nothing
 
@@ -82,7 +82,7 @@ For Settings-only UI checks, use an isolated configuration root from the reposit
 FA_QA_ROOT="$(mktemp -d -t finderactions-qa)"
 mkdir -p "$FA_QA_ROOT/inputs" "$FA_QA_ROOT/work"
 touch "$FA_QA_ROOT/inputs/one file.png" "$FA_QA_ROOT/inputs/中文.png" "$FA_QA_ROOT/inputs/notes.txt"
-./build/DerivedData/Debug/Build/Products/Debug/FinderActionsSettings.app/Contents/MacOS/FinderActionsSettings --qa-root "$FA_QA_ROOT"
+./build/DerivedData/Debug/Build/Products/Debug/FinderActionSettings.app/Contents/MacOS/FinderActionSettings --qa-root "$FA_QA_ROOT"
 ```
 
 The `--qa-root` helper uses that directory for manifests, scripts and logs, uses

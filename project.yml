@@ -43,7 +43,7 @@ targets:
     settings:
       base:
         PRODUCT_BUNDLE_IDENTIFIER: com.finderactions.host
-        PRODUCT_NAME: FinderActions
+        PRODUCT_NAME: FinderAction
         INFOPLIST_FILE: Apps/Host/Resources/Info.plist
         CODE_SIGN_ENTITLEMENTS: Apps/Host/Resources/FinderActions.entitlements
         LD_RUNPATH_SEARCH_PATHS: ["$(inherited)", "@executable_path/../Frameworks"]
@@ -80,7 +80,7 @@ targets:
     settings:
       base:
         PRODUCT_BUNDLE_IDENTIFIER: com.finderactions.host.Settings
-        PRODUCT_NAME: FinderActionsSettings
+        PRODUCT_NAME: FinderActionSettings
         INFOPLIST_FILE: Apps/Settings/Resources/Info.plist
         CODE_SIGN_ENTITLEMENTS: Apps/Settings/Resources/FinderActionsSettings.entitlements
         LD_RUNPATH_SEARCH_PATHS: ["$(inherited)", "@executable_path/../Frameworks"]

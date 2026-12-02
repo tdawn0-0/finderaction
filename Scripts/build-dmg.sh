@@ -38,20 +38,20 @@ for tool in create-dmg codesign xcrun shasum security plutil spctl; do
   fi
 done
 
-# Find FinderActions.app if not provided
+# Find FinderAction.app if not provided
 if [[ -z "$APP_PATH" ]]; then
   # Look for latest release export
   LATEST_EXPORT="$(find "$PROJECT_ROOT/build/releases" -type d -name "export" 2>/dev/null | sort -r | head -n 1 || true)"
-  if [[ -n "$LATEST_EXPORT" && -d "$LATEST_EXPORT/FinderActions.app" ]]; then
-    APP_PATH="$LATEST_EXPORT/FinderActions.app"
-  elif [[ -d "$PROJECT_ROOT/build/DerivedData/Debug/Build/Products/Debug/FinderActions.app" ]]; then
-    APP_PATH="$PROJECT_ROOT/build/DerivedData/Debug/Build/Products/Debug/FinderActions.app"
+  if [[ -n "$LATEST_EXPORT" && -d "$LATEST_EXPORT/FinderAction.app" ]]; then
+    APP_PATH="$LATEST_EXPORT/FinderAction.app"
+  elif [[ -d "$PROJECT_ROOT/build/DerivedData/Debug/Build/Products/Debug/FinderAction.app" ]]; then
+    APP_PATH="$PROJECT_ROOT/build/DerivedData/Debug/Build/Products/Debug/FinderAction.app"
   fi
 fi
 
 if [[ -z "$APP_PATH" || ! -d "$APP_PATH" ]]; then
-  echo "Error: FinderActions.app not found." >&2
-  echo "Usage: $0 [path/to/FinderActions.app] [path/to/output.dmg]" >&2
+  echo "Error: FinderAction.app not found." >&2
+  echo "Usage: $0 [path/to/FinderAction.app] [path/to/output.dmg]" >&2
   exit 1
 fi
 
@@ -69,7 +69,7 @@ BUILD_NUM="$(/usr/libexec/PlistBuddy -c 'Print :CFBundleVersion' "$INFO_PLIST" 2
 # Determine output DMG path
 if [[ -z "$OUTPUT_DMG" ]]; then
   OUTPUT_DIR="$(dirname "$APP_PATH")"
-  OUTPUT_DMG="$OUTPUT_DIR/FinderActions-$VERSION.dmg"
+  OUTPUT_DMG="$OUTPUT_DIR/FinderAction-$VERSION.dmg"
 fi
 
 OUTPUT_DIR="$(cd "$(dirname "$OUTPUT_DMG")" 2>/dev/null && pwd || dirname "$OUTPUT_DMG")"
@@ -82,7 +82,7 @@ if security find-identity -v -p codesigning | grep -q 'Developer ID Application'
 fi
 
 echo "=========================================="
-echo " Building FinderActions Drag-and-Drop DMG "
+echo " Building FinderAction Drag-and-Drop DMG "
 echo "=========================================="
 echo "App Path:    $APP_PATH"
 echo "Version:     $VERSION ($BUILD_NUM)"
@@ -105,12 +105,12 @@ rm -f "$OUTPUT_DMG" "$OUTPUT_DMG.sha256"
 
 echo "[1/4] Creating DMG with Applications shortcut..."
 create-dmg \
-  --volname "FinderActions" \
+  --volname "FinderAction" \
   --window-pos 200 120 \
   --window-size 660 400 \
   --icon-size 128 \
-  --icon "FinderActions.app" 180 170 \
-  --hide-extension "FinderActions.app" \
+  --icon "FinderAction.app" 180 170 \
+  --hide-extension "FinderAction.app" \
   --app-drop-link 480 170 \
   --no-internet-enable \
   "$OUTPUT_DMG" \

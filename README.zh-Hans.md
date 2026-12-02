@@ -34,12 +34,12 @@
 
 产物位于 `build/releases/`。凭据配置、流水线细节及故障排查见 [docs/releasing.md](docs/releasing.md)。
 
-建议把生成的 `FinderActions.app` 放到 `/Applications`，便于扩展注册。
+建议把生成的 `FinderAction.app` 放到 `/Applications`，便于扩展注册。
 
 ### 无界面检查
 
 ```bash
-./build/DerivedData/Debug/Build/Products/Debug/FinderActions.app/Contents/MacOS/FinderAction --dump-actions
+./build/DerivedData/Debug/Build/Products/Debug/FinderAction.app/Contents/MacOS/FinderAction --dump-actions
 ```
 
 ### 单元测试与 Shell 路径 harness
@@ -58,7 +58,7 @@ swift run ShellExecHarness /tmp/shell-exec.log
 ### 菜单不出现时（Sequoia+）
 
 ```bash
-pluginkit -a "/Applications/FinderActions.app/Contents/PlugIns/FAFinderSync.appex"
+pluginkit -a "/Applications/FinderAction.app/Contents/PlugIns/FAFinderSync.appex"
 pluginkit -e use -i com.finderactions.host.FinderSync
 pluginkit -m -i com.finderactions.host.FinderSync
 killall Finder

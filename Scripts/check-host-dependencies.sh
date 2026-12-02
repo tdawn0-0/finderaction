@@ -2,9 +2,9 @@
 
 set -euo pipefail
 
-APP_PATH="${1:?Usage: check-host-dependencies.sh /path/to/FinderActions.app}"
+APP_PATH="${1:?Usage: check-host-dependencies.sh /path/to/FinderAction.app}"
 HOST_MACOS="$APP_PATH/Contents/MacOS"
-SETTINGS_MACOS="$APP_PATH/Contents/Helpers/FinderActionsSettings.app/Contents/MacOS"
+SETTINGS_MACOS="$APP_PATH/Contents/Helpers/FinderActionSettings.app/Contents/MacOS"
 
 if [[ ! -d "$HOST_MACOS" || ! -d "$SETTINGS_MACOS" ]]; then
   echo "Host or embedded Settings executable directory is missing: $APP_PATH" >&2

@@ -729,7 +729,7 @@
 					"@executable_path/../Frameworks",
 				);
 				PRODUCT_BUNDLE_IDENTIFIER = com.finderactions.host.Settings;
-				PRODUCT_NAME = FinderActionsSettings;
+				PRODUCT_NAME = FinderActionSettings;
 				SDKROOT = macosx;
 				SKIP_INSTALL = YES;
 			};
@@ -770,7 +770,7 @@
 					"@executable_path/../Frameworks",
 				);
 				PRODUCT_BUNDLE_IDENTIFIER = com.finderactions.host.Settings;
-				PRODUCT_NAME = FinderActionsSettings;
+				PRODUCT_NAME = FinderActionSettings;
 				SDKROOT = macosx;
 				SKIP_INSTALL = YES;
 			};
@@ -857,7 +857,7 @@
 					"@executable_path/../Frameworks",
 				);
 				PRODUCT_BUNDLE_IDENTIFIER = com.finderactions.host;
-				PRODUCT_NAME = FinderActions;
+				PRODUCT_NAME = FinderAction;
 				SDKROOT = macosx;
 			};
 			name = Debug;
@@ -876,7 +876,7 @@
 					"@executable_path/../Frameworks",
 				);
 				PRODUCT_BUNDLE_IDENTIFIER = com.finderactions.host;
-				PRODUCT_NAME = FinderActions;
+				PRODUCT_NAME = FinderAction;
 				SDKROOT = macosx;
 			};
 			name = Release;

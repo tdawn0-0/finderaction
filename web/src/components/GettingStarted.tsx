@@ -12,7 +12,7 @@ export const GettingStarted: React.FC<GettingStartedProps> = ({ lang }) => {
   const t = translations[lang].guide;
   const [copied, setCopied] = useState(false);
 
-  const troubleCmd = `pluginkit -a "/Applications/FinderActions.app/Contents/PlugIns/FAFinderSync.appex"
+  const troubleCmd = `pluginkit -a "/Applications/FinderAction.app/Contents/PlugIns/FAFinderSync.appex"
 pluginkit -e use -i com.finderactions.host.FinderSync
 killall Finder`;
 

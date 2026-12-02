@@ -90,16 +90,16 @@ if [[ "$VERSION" != "$EXTENSION_VERSION" || "$BUILD_NUMBER" != "$EXTENSION_BUILD
 fi
 RELEASE_STAMP="$(date -u '+%Y%m%dT%H%M%SZ')"
 RELEASE_DIR="$PROJECT_ROOT/build/releases/$VERSION-$BUILD_NUMBER-$RELEASE_STAMP"
-ARCHIVE_PATH="$RELEASE_DIR/FinderActions.xcarchive"
+ARCHIVE_PATH="$RELEASE_DIR/FinderAction.xcarchive"
 EXPORT_PATH="$RELEASE_DIR/export"
-APP_PATH="$EXPORT_PATH/FinderActions.app"
+APP_PATH="$EXPORT_PATH/FinderAction.app"
 EXTENSION_PATH="$APP_PATH/Contents/PlugIns/FAFinderSync.appex"
-SETTINGS_PATH="$APP_PATH/Contents/Helpers/FinderActionsSettings.app"
+SETTINGS_PATH="$APP_PATH/Contents/Helpers/FinderActionSettings.app"
 NOTARY_JSON="$RELEASE_DIR/notarization.json"
 NOTARY_LOG="$RELEASE_DIR/notarization-log.json"
-FINAL_ZIP="$RELEASE_DIR/FinderActions-$VERSION-$BUILD_NUMBER.zip"
+FINAL_ZIP="$RELEASE_DIR/FinderAction-$VERSION-$BUILD_NUMBER.zip"
 RELEASE_TEMP_DIR="$(mktemp -d /tmp/finderactions-release.XXXXXX)"
-SUBMISSION_ZIP="$RELEASE_TEMP_DIR/FinderActions-submission.zip"
+SUBMISSION_ZIP="$RELEASE_TEMP_DIR/FinderAction-submission.zip"
 
 trap 'rm -rf "$RELEASE_TEMP_DIR"' EXIT
 if [[ -e "$RELEASE_DIR" ]]; then
@@ -147,7 +147,7 @@ assert_hardened_signature "$SETTINGS_PATH"
 assert_hardened_signature "$EXTENSION_PATH"
 bash "$SCRIPT_DIR/check-host-dependencies.sh" "$APP_PATH"
 codesign -d --entitlements :- "$APP_PATH" >"$RELEASE_DIR/FinderActions.entitlements.plist" 2>/dev/null
-codesign -d --entitlements :- "$SETTINGS_PATH" >"$RELEASE_DIR/FinderActionsSettings.entitlements.plist" 2>/dev/null
+codesign -d --entitlements :- "$SETTINGS_PATH" >"$RELEASE_DIR/FinderActionSettings.entitlements.plist" 2>/dev/null
 codesign -d --entitlements :- "$EXTENSION_PATH" >"$RELEASE_DIR/FAFinderSync.entitlements.plist" 2>/dev/null
 
 echo "[5/8] Submitting to Apple's notary service"
@@ -191,7 +191,7 @@ ditto -c -k --sequesterRsrc --keepParent "$APP_PATH" "$FINAL_ZIP"
   shasum -a 256 "$(basename "$FINAL_ZIP")" >"$(basename "$FINAL_ZIP").sha256"
 )
 
-FINAL_DMG="$RELEASE_DIR/FinderActions-$VERSION.dmg"
+FINAL_DMG="$RELEASE_DIR/FinderAction-$VERSION.dmg"
 if command -v create-dmg >/dev/null 2>&1; then
   echo "[8/8] Building, signing, and notarizing the DMG package"
   bash "$SCRIPT_DIR/build-dmg.sh" --release "$APP_PATH" "$FINAL_DMG"

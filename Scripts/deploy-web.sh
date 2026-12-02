@@ -17,7 +17,7 @@ if [[ ! -d "$WEB_DIR" ]]; then
 fi
 
 echo "=========================================="
-echo " Deploying FinderActions Promotional Web  "
+echo " Deploying FinderAction Promotional Web  "
 echo " Target Domain: finderaction.jyeu.xyz    "
 echo "=========================================="
 

@@ -22,7 +22,7 @@ enum FullDiskAccessSettings {
         return Bundle.main.bundleURL
             .deletingLastPathComponent() // Helpers
             .deletingLastPathComponent() // Contents
-            .deletingLastPathComponent() // FinderActions.app
+            .deletingLastPathComponent() // FinderAction.app
             .standardizedFileURL
     }
 

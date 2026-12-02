@@ -34,9 +34,9 @@ Releases use Developer ID signing, Hardened Runtime, Apple notarization, ticket 
 
 Release artifacts are written to `build/releases/`. See [docs/releasing.md](docs/releasing.md) for credential setup, pipeline details, and troubleshooting.
 
-Copy the built `FinderActions.app` to `/Applications` for everyday use (helps FinderSync registration).
+Copy the built `FinderAction.app` to `/Applications` for everyday use (helps FinderSync registration).
 
-On first launch, use the setup guide to add `/Applications/FinderActions.app` in
+On first launch, use the setup guide to add `/Applications/FinderAction.app` in
 **System Settings → Privacy & Security → Full Disk Access**. This lets actions
 work with protected locations without repeatedly selecting the same folders.
 FinderAction can open the correct settings page and reveal its app bundle, but
@@ -46,9 +46,9 @@ macOS requires you to add and enable the app yourself.
 
 ```bash
 # Same load path as the GUI — prints seeded action ids
-open -W -a /path/to/FinderActions.app --args --dump-actions
+open -W -a /path/to/FinderAction.app --args --dump-actions
 # or after build:
-./build/DerivedData/Debug/Build/Products/Debug/FinderActions.app/Contents/MacOS/FinderAction --dump-actions
+./build/DerivedData/Debug/Build/Products/Debug/FinderAction.app/Contents/MacOS/FinderAction --dump-actions
 ```
 
 ### Core tests & shell harness
@@ -68,7 +68,7 @@ swift run ShellExecHarness /tmp/shell-exec.log
 
 ```bash
 # Register the appex after installing the app
-pluginkit -a "/Applications/FinderActions.app/Contents/PlugIns/FAFinderSync.appex"
+pluginkit -a "/Applications/FinderAction.app/Contents/PlugIns/FAFinderSync.appex"
 pluginkit -e use -i com.finderactions.host.FinderSync
 pluginkit -m -i com.finderactions.host.FinderSync
 
