@@ -157,6 +157,19 @@ private struct ActionImportPreview: View {
                 }
             }
 
+            if let interpreter = package.effectiveInterpreter {
+                LabeledContent("Runs With") {
+                    Text(interpreter)
+                        .font(.callout.monospaced())
+                        .textSelection(.enabled)
+                }
+                if !package.usesStandardInterpreter {
+                    Label("This action runs its script with a program other than a standard macOS shell. Import it only if you trust this program.", systemImage: "exclamationmark.triangle.fill")
+                        .font(.callout)
+                        .foregroundStyle(.orange)
+                }
+            }
+
             if !package.scriptPreviews.isEmpty {
                 ScrollView {
                     VStack(alignment: .leading, spacing: 10) {

@@ -133,4 +133,43 @@ struct PortableActionPackageTests {
         #expect(imported.actions.last?.application == package.action.application)
     }
 
+    @Test func effectiveInterpreterDefaultsToZsh() throws {
+        let action = ActionDefinition(id: "x", name: "X", type: .shell, shell: ShellConfig(interpreter: "", scriptInline: "echo"))
+        let package = PortableActionPackage(action: action)
+        try package.validate()
+        #expect(package.effectiveInterpreter == "/bin/zsh")
+        #expect(package.usesStandardInterpreter)
+    }
+
+    @Test func nonStandardInterpreterIsFlaggedNotRejected() throws {
+        let action = ActionDefinition(id: "x", name: "X", type: .shell, shell: ShellConfig(interpreter: "/usr/bin/python3", scriptInline: "print(1)"))
+        let package = PortableActionPackage(action: action)
+        try package.validate()
+        #expect(package.effectiveInterpreter == "/usr/bin/python3")
+        #expect(!package.usesStandardInterpreter)
+    }
+
+    @Test func relativeInterpreterIsRejected() throws {
+        let (root, _) = try fixture()
+        defer { try? FileManager.default.removeItem(at: root) }
+        let action = ActionDefinition(id: "x", name: "X", type: .shell, shell: ShellConfig(interpreter: "python3", scriptInline: "print(1)"))
+        let package = PortableActionPackage(action: action)
+        do {
+            try package.validate()
+            Issue.record("A relative interpreter must be rejected")
+        } catch {
+            #expect(error.localizedDescription == "The shell interpreter must be an absolute path.")
+        }
+        // Written directly: encoded() would refuse to produce this package.
+        let file = root.appendingPathComponent("relative.faaction")
+        try JSONEncoder().encode(package).write(to: file)
+        #expect(throws: PortableActionPackage.Failure.self) { try PortableActionPackage.read(from: file) }
+    }
+
+    @Test func nonShellActionsHaveNoInterpreter() {
+        let action = ActionDefinition(id: "as", name: "Apple", type: .appleScript, appleScript: AppleScriptConfig(scriptInline: "return 1"))
+        let package = PortableActionPackage(action: action)
+        #expect(package.effectiveInterpreter == nil)
+        #expect(package.usesStandardInterpreter)
+    }
 }

@@ -16,6 +16,20 @@ public struct PortableActionPackage: Codable, Sendable, Equatable {
         self.dependencies = dependencies
     }
 
+    /// Interpreters that ship with macOS and are what users expect a shell action to use.
+    public static let standardInterpreters: Set<String> = ["/bin/zsh", "/bin/bash", "/bin/sh"]
+
+    /// The program that runs a shell action's script, resolved exactly as the
+    /// executor does; nil for non-shell actions.
+    public var effectiveInterpreter: String? {
+        guard action.type == .shell, let shell = action.shell else { return nil }
+        return shell.interpreter.isEmpty ? "/bin/zsh" : shell.interpreter
+    }
+
+    public var usesStandardInterpreter: Bool {
+        effectiveInterpreter.map(Self.standardInterpreters.contains) ?? true
+    }
+
     public enum Failure: Error, LocalizedError {
         case invalid(String)
         public var errorDescription: String? {
@@ -32,6 +46,10 @@ public struct PortableActionPackage: Codable, Sendable, Equatable {
             throw Failure.invalid("Portable application actions require a bundle identifier.")
         }
         if let message = ActionAuthoring.validationError(action) { throw Failure.invalid(message) }
+        // The process runner treats the interpreter as a filesystem path, never a $PATH lookup.
+        if let interpreter = effectiveInterpreter, !interpreter.hasPrefix("/") {
+            throw Failure.invalid("The shell interpreter must be an absolute path.")
+        }
         guard dependencies.utf8.count <= 16_000, scripts.count <= 2 else { throw Failure.invalid("Action package is too large.") }
         let references = [action.shell?.scriptFile, action.appleScript?.scriptFile].compactMap { $0 }.filter { !$0.isEmpty }
         for reference in references {

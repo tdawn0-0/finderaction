@@ -122,7 +122,10 @@ installed in a new private subdirectory under the Actions folder.
 
 Version 1 packages are limited to 2 MB, each embedded UTF-8 script to 500 KB, and
 dependency notes to 16 KB. Missing assets, unsafe asset paths, unexpected assets,
-symbolic-link package/script files and unsupported versions are rejected. A failed
+symbolic-link package/script files and unsupported versions are rejected. The import
+preview shows the program that runs a shell script and warns when it is not `/bin/zsh`,
+`/bin/bash` or `/bin/sh`; packages whose interpreter is not an absolute path are
+rejected. A failed
 manifest save rolls back the newly installed assets. Keep the original package
 when moving an action to another Mac. Do not hand-edit file references to absolute
 paths inside a package; export embeds them as portable asset names.

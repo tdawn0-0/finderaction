@@ -5468,6 +5468,57 @@
           }
         }
       }
+    },
+    "Runs With" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Runs With"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "运行程序"
+          }
+        }
+      }
+    },
+    "This action runs its script with a program other than a standard macOS shell. Import it only if you trust this program." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "This action runs its script with a program other than a standard macOS shell. Import it only if you trust this program."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "此动作使用非标准 macOS Shell 的程序运行脚本。仅在你信任该程序时导入。"
+          }
+        }
+      }
+    },
+    "The shell interpreter must be an absolute path." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "The shell interpreter must be an absolute path."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Shell 解释器必须是绝对路径。"
+          }
+        }
+      }
     }
   },
   "version" : "1.0"
