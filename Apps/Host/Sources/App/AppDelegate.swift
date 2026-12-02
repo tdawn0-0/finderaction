@@ -87,7 +87,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate, UNUserNotificationCent
     }
 
     private func startIPC() {
-        let server = IPCServer(appState: appState)
+        let server = IPCServer(appState: appState, confirmMove: { await MoveHereConfirmer.ask($0) })
         server.onSnapshotNeeded = { [weak self] in
             self?.publishSnapshot()
         }
@@ -105,5 +105,40 @@ final class AppDelegate: NSObject, NSApplicationDelegate, UNUserNotificationCent
             hostRunning: true
         )
         SnapshotPublisher.publish(snapshot)
+    }
+}
+
+/// Host-side prompt shown before Move Here moves files. Execute requests arrive as
+/// unauthenticated distributed notifications (ADR 0001), so the user confirms here.
+@MainActor
+enum MoveHereConfirmer {
+    private static let listedItemLimit = 5
+
+    static func ask(_ request: MoveHereConfirmation) async -> Bool {
+        NSApp.activate()
+        let alert = NSAlert()
+        alert.alertStyle = .warning
+        let destinationName = (request.destination as NSString).lastPathComponent
+        alert.messageText = String.localizedStringWithFormat(
+            NSLocalizedString("Move %lld item(s) to “%@”?", comment: "Move Here confirmation title"),
+            Int64(request.sources.count), destinationName)
+
+        var lines = request.sources.prefix(listedItemLimit).map { path in
+            let source = path as NSString
+            return "\(source.lastPathComponent) — \(source.deletingLastPathComponent)"
+        }
+        let rest = request.sources.count - listedItemLimit
+        if rest > 0 {
+            lines.append(String.localizedStringWithFormat(
+                NSLocalizedString("and %lld more", comment: "Move Here confirmation: remaining item count"), Int64(rest)))
+        }
+        lines.append("")
+        lines.append(String.localizedStringWithFormat(
+            NSLocalizedString("Destination: %@", comment: "Move Here confirmation: destination folder"), request.destination))
+        alert.informativeText = lines.joined(separator: "\n")
+
+        alert.addButton(withTitle: String(localized: "Move"))
+        alert.addButton(withTitle: String(localized: "Cancel"))
+        return alert.runModal() == .alertFirstButtonReturn
     }
 }

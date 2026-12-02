@@ -17,6 +17,17 @@ enum SharedConfiguration {
         preferences.set(enabled, forKey: cutEnabledDefaultsKey)
     }
 
+    static let confirmMoveHereDefaultsKey = "confirmMoveHere.v1"
+
+    /// Move Here asks before moving unless the user turned it off.
+    static func loadConfirmMoveHere(preferences: PreferencesStore = .live) -> Bool {
+        preferences.object(forKey: confirmMoveHereDefaultsKey) as? Bool ?? true
+    }
+
+    static func saveConfirmMoveHere(_ enabled: Bool, preferences: PreferencesStore = .live) {
+        preferences.set(enabled, forKey: confirmMoveHereDefaultsKey)
+    }
+
     static func localizedCutLabels(count: Int) -> CutMenuLabels {
         CutMenuLabels(
             cutTitle: NSLocalizedString("Cut", comment: "Finder menu: cut selection"),
@@ -54,6 +65,7 @@ enum SharedConfiguration {
         try store.save(manifest)
         saveOpenWithSettings(.defaults, preferences: preferences)
         saveCutEnabled(true, preferences: preferences)
+        saveConfirmMoveHere(true, preferences: preferences)
         return (manifest, .defaults)
     }
 

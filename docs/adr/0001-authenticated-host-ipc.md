@@ -4,7 +4,7 @@ Date: 2026-10-02. Status: **Recommendation, needs maintainer sign-off**.
 
 ## Context
 
-The nonsandboxed Developer ID Host executes user actions. FinderSync is sandboxed; Settings is a separate nonsandboxed helper. Distributed notifications authenticate neither execution requests nor menu snapshots. Plan 005 now checks versions, counts, paths, enabled actions and selection filters, but a same-user sender can still request permitted actions. Plan 009 removed unreachable shared snapshot files; the extension retains its own last-live cache. Neither change authenticates peers.
+The nonsandboxed Developer ID Host executes user actions. FinderSync is sandboxed; Settings is a separate nonsandboxed helper. Distributed notifications authenticate neither execution requests nor menu snapshots. Plan 005 now checks versions, counts, paths, enabled actions and selection filters, but a same-user sender can still request permitted actions. Since the built-in Cut / Move Here actions, a forged request can choose both the files and the destination of a move performed by the Full Disk Access–granted Host; Move Here therefore asks for user confirmation (on by default) until this ADR's authenticated transport replaces distributed notifications. Plan 009 removed unreachable shared snapshot files; the extension retains its own last-live cache. Neither change authenticates peers.
 
 The spike investigates mutual NSXPC peer requirements without changing production code, signing identities, preferences, the installed application or Finder. Distribution remains Developer ID, not App Store. Authentication must cover both execution and snapshot responses; authenticating only request senders leaves menu substitution possible.
 

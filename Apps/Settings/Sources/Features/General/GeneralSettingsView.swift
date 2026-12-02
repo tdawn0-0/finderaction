@@ -30,6 +30,12 @@ struct GeneralSettingsView: View {
                 Text("Adds Cut to Finder's context menu, then shows Move Here and Clear Cut until items are moved.")
                     .font(.caption)
                     .foregroundStyle(.secondary)
+
+                Toggle("Confirm Before Move Here", isOn: $bindableState.confirmMoveHereEnabled)
+                    .disabled(!state.cutActionsEnabled)
+                Text("FinderAction asks before moving cut items, so other apps cannot move files through it without you noticing.")
+                    .font(.caption)
+                    .foregroundStyle(.secondary)
             }
 
             Section("Storage") {
@@ -79,6 +85,7 @@ struct GeneralSettingsView: View {
         .navigationTitle("General")
         .onChange(of: state.notificationMode) { _, _ in state.persistSettings() }
         .onChange(of: state.cutActionsEnabled) { _, _ in state.persistSettings() }
+        .onChange(of: state.confirmMoveHereEnabled) { _, _ in state.persistSettings() }
         .alert("Reset Defaults?", isPresented: $showResetConfirm) {
             Button("Reset", role: .destructive) { state.seedDefaults() }
             Button("Cancel", role: .cancel) {}

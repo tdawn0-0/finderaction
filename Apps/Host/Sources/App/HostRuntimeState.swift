@@ -11,6 +11,7 @@ final class HostRuntimeState {
     private(set) var notificationsEnabled = true
     private(set) var notificationMode: ExecutionNotificationMode = .all
     private(set) var cutEnabled = true
+    private(set) var confirmMoveHere = true
     let cutBuffer: CutBuffer
     static let maximumConcurrentExecutions = 16
     private(set) var activeExecutions: [String: ActiveExecution] = [:]
@@ -124,6 +125,7 @@ final class HostRuntimeState {
         notificationMode = ExecutionNotificationMode.load(preferences: preferences)
         notificationsEnabled = notificationMode != .off
         cutEnabled = SharedConfiguration.loadCutEnabled(preferences: preferences)
+        confirmMoveHere = SharedConfiguration.loadConfirmMoveHere(preferences: preferences)
         if !cutEnabled { cutBuffer.clear() }
     }
 

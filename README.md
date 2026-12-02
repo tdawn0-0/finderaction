@@ -107,6 +107,11 @@ skipped, stays in the cut queue, and is named in the logs. Items that moved, wer
 already in place, or no longer exist leave the queue. A folder cannot be moved into
 itself. Turn the feature off in **Settings → General → Right-Click Cut & Move Here**.
 
+Before moving, FinderAction asks "Move N items to …?". Requests from Finder are not
+authenticated yet (see [ADR 0001](docs/adr/0001-authenticated-host-ipc.md)), so the
+prompt keeps other apps from moving files through FinderAction without you noticing.
+Turn it off in **Settings → General → Confirm Before Move Here**.
+
 ## Write a shell action
 
 Scripts live in:

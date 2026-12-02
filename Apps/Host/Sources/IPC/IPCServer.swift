@@ -2,6 +2,12 @@ import Foundation
 import UserNotifications
 import FinderActionsCore
 
+/// What the user is asked to approve before Move Here moves anything.
+struct MoveHereConfirmation: Sendable, Equatable {
+    var sources: [String]
+    var destination: String
+}
+
 /// Host IPC: receives execute requests from the extension; coordinates snapshot publish.
 @MainActor
 final class IPCServer {
@@ -16,14 +22,21 @@ final class IPCServer {
 
     typealias Validator = @Sendable (ExecuteRequest, ActionManifest) -> Result<ActionDefinition, ExecuteRejection>
     typealias Execution = @Sendable (ExecuteRequest, ActionManifest) -> ExecResult
+    typealias MoveConfirmer = @MainActor (MoveHereConfirmation) async -> Bool
     private let validate: Validator
     private let execute: Execution
+    private let confirmMove: MoveConfirmer?
 
+    /// - Parameter confirmMove: asked before Move Here moves files. Distributed
+    ///   notifications are unauthenticated (ADR 0001), so production must pass a
+    ///   confirmer; `nil` means "never prompt" and exists only for tests.
     init(appState: HostRuntimeState,
          validate: @escaping Validator = { ExecuteRequestValidator.validate($0, manifest: $1) },
-         execute: Execution? = nil) {
+         execute: Execution? = nil,
+         confirmMove: MoveConfirmer? = nil) {
         self.appState = appState
         self.validate = validate
+        self.confirmMove = confirmMove
         let executor = appState.executor
         self.execute = execute ?? { executor.execute(request: $0, manifest: $1) }
     }
@@ -101,13 +114,43 @@ final class IPCServer {
         let validate = self.validate
         let execute = self.execute
         Task.detached(priority: .userInitiated) { [weak self] in
-            if case .failure(let rejection) = validate(request, manifest) {
+            let action: ActionDefinition
+            switch validate(request, manifest) {
+            case .failure(let rejection):
                 await self?.reject(request: request, rejection: rejection)
                 return
+            case .success(let validated):
+                action = validated
+            }
+            if action.id == CutActions.moveHereActionId {
+                guard let self else { return }
+                guard await self.approveMove(request: request) else {
+                    await self.cancel(request: request)
+                    return
+                }
             }
             let result = execute(request, manifest)
             await self?.finish(request: request, result: result)
         }
+    }
+
+    /// True when Move Here may proceed: prompting is off, or the user approved and
+    /// the queue did not change while the prompt was open.
+    private func approveMove(request: ExecuteRequest) async -> Bool {
+        guard appState.confirmMoveHere, let confirmMove else { return true }
+        let sources = appState.cutBuffer.items
+        guard !sources.isEmpty else { return true } // the executor reports "Cut queue is empty"
+        let destination = request.paths.first ?? request.containerPath ?? ""
+        let approved = await confirmMove(MoveHereConfirmation(sources: sources, destination: destination))
+        // A Cut that lands while the prompt is open must not be moved under the old approval.
+        return approved && appState.cutBuffer.items == sources
+    }
+
+    private func cancel(request: ExecuteRequest) {
+        let run = appState.endExecution(requestID: request.requestId)
+        appState.recordLog(ExecLogEntry(actionId: request.actionId, success: false,
+            summary: String(localized: "Move Here cancelled"), paths: request.paths, actionName: run?.actionName,
+            durationSeconds: run.map { max(0, Date().timeIntervalSince($0.startedAt)) }, source: .finder))
     }
 
     private func reject(request: ExecuteRequest, rejection: ExecuteRejection) {

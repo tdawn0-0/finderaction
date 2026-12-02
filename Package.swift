@@ -38,6 +38,7 @@ let package = Package(
                 "Apps/Shared/Sources/Execution/ExecLogStore.swift",
                 "Tests/AppIntegrationTests/ConfigurationPersistenceTests.swift",
                 "Tests/AppIntegrationTests/CutWorkflowTests.swift",
+                "Tests/AppIntegrationTests/MoveHereConfirmationTests.swift",
                 "Tests/AppIntegrationTests/ExecutionFeedbackTests.swift",
                 "Tests/AppIntegrationTests/LiveTestSessionTests.swift",
                 "Tests/AppIntegrationTests/LogsRefreshTests.swift",

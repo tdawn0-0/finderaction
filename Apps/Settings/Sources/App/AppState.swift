@@ -73,6 +73,7 @@ final class AppState {
 
     var openWithSettings: OpenWithSettings = .defaults
     var cutActionsEnabled = true
+    var confirmMoveHereEnabled = true
 
     var onManifestChanged: (() -> Void)?
 
@@ -123,6 +124,7 @@ final class AppState {
             writesBlocked = true
         }
         cutActionsEnabled = SharedConfiguration.loadCutEnabled(preferences: preferences)
+        confirmMoveHereEnabled = SharedConfiguration.loadConfirmMoveHere(preferences: preferences)
     }
 
     func seedDefaults() {
@@ -137,6 +139,7 @@ final class AppState {
             onManifestChanged?()
         } catch { configurationError = error.localizedDescription }
         cutActionsEnabled = SharedConfiguration.loadCutEnabled(preferences: preferences)
+        confirmMoveHereEnabled = SharedConfiguration.loadConfirmMoveHere(preferences: preferences)
     }
 
     @discardableResult
@@ -350,6 +353,7 @@ final class AppState {
     func persistSettings() {
         notificationMode.persist(preferences: preferences)
         SharedConfiguration.saveCutEnabled(cutActionsEnabled, preferences: preferences)
+        SharedConfiguration.saveConfirmMoveHere(confirmMoveHereEnabled, preferences: preferences)
         onManifestChanged?()
     }
 
