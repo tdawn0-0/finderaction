@@ -57,3 +57,6 @@ build/releases/
 AuthKey_*.p8
 credentials.json
 
+
+# Cloudflare / Wrangler local cache
+.cloudflare/
