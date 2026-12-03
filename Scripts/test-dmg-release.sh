@@ -16,7 +16,10 @@ name="$(basename "$0")"
 echo "$name $*" >> "$CALLS"
 case "$name" in
 security)
-  [[ "$CASE" != no_identity && "$CASE" != local ]] && echo '1) FAKE "Developer ID Application: Synthetic Test"'
+  if [[ "$CASE" != no_identity && "$CASE" != local ]]; then
+    echo '1) FAKE "Developer ID Application: Other Team (OTHERTEAM0)"'
+    [[ "$CASE" == other_team ]] || echo '2) FAKE "Developer ID Application: Synthetic Test (TESTTEAM01)"'
+  fi
   exit 0;;
 create-dmg)
   args=("$@"); count=${#args[@]}; touch "${args[$((count-2))]}"
@@ -55,7 +58,8 @@ STUB
 chmod +x "$TEST_ROOT/bin/stub"
 for tool in security create-dmg codesign xcrun plutil spctl xcodegen xcodebuild ditto otool; do ln -s stub "$TEST_ROOT/bin/$tool"; done
 export PATH="$TEST_ROOT/bin:$PATH" CALLS="$TEST_ROOT/calls" FIXTURE="$TEST_ROOT/App With Spaces.app/Contents/Info.plist"
-for CASE in accepted rejected missing malformed submit no_profile no_identity skip partial codesign staple validate gatekeeper local; do
+export DEVELOPMENT_TEAM=TESTTEAM01
+for CASE in accepted rejected missing malformed submit no_profile no_identity other_team skip partial codesign staple validate gatekeeper local; do
   export CASE
   OUT="$TEST_ROOT/$CASE.dmg"
   MODE=--release
@@ -65,7 +69,8 @@ for CASE in accepted rejected missing malformed submit no_profile no_identity sk
   export SKIP_NOTARIZATION
   if bash "$TEST_ROOT/project/Scripts/build-dmg.sh" "$MODE" "$TEST_ROOT/App With Spaces.app" "$OUT" >"$TEST_ROOT/output" 2>&1; then result=0; else result=$?; fi
   case "$CASE" in
-    accepted) [[ "$result" == 0 && -f "$OUT.sha256" ]]; grep -q 'DMG Packaging Complete' "$TEST_ROOT/output";;
+    accepted) [[ "$result" == 0 && -f "$OUT.sha256" ]]; grep -q 'DMG Packaging Complete' "$TEST_ROOT/output"
+      grep -q 'codesign --force --sign Developer ID Application: Synthetic Test (TESTTEAM01)' "$CALLS";;
     local) [[ "$result" == 0 && -f "$OUT.sha256" ]]; grep -q 'UNVERIFIED' "$TEST_ROOT/output"; ! grep -q 'DMG Packaging Complete' "$TEST_ROOT/output";;
     *) [[ "$result" != 0 && ! -f "$OUT.sha256" ]]; ! grep -q 'DMG Packaging Complete' "$TEST_ROOT/output";;
   esac
@@ -79,7 +84,7 @@ done
 printf '#!/bin/bash\nexit 0\n' > "$TEST_ROOT/project/Scripts/test.sh"
 printf '#!/bin/bash\nexit 0\n' > "$TEST_ROOT/project/Scripts/check-host-dependencies.sh"
 chmod +x "$TEST_ROOT/project/Scripts/test.sh"
-export CASE=gatekeeper DEVELOPMENT_TEAM=TESTTEAM01 SKIP_NOTARIZATION=false
+export CASE=gatekeeper SKIP_NOTARIZATION=false
 if bash "$TEST_ROOT/project/Scripts/release.sh" >"$TEST_ROOT/release-output" 2>&1; then
   echo 'Release incorrectly accepted failed DMG gate' >&2; exit 1
 fi

@@ -75,11 +75,12 @@ fi
 OUTPUT_DIR="$(cd "$(dirname "$OUTPUT_DMG")" 2>/dev/null && pwd || dirname "$OUTPUT_DMG")"
 mkdir -p "$OUTPUT_DIR"
 
-# Resolve Developer ID signing identity
-SIGN_IDENTITY=""
-if security find-identity -v -p codesigning | grep -q 'Developer ID Application'; then
-  SIGN_IDENTITY="$(security find-identity -v -p codesigning | grep 'Developer ID Application' | head -n 1 | sed -E 's/.*"([^"]+)".*/\1/')"
-fi
+# Resolve the Developer ID signing identity. A Keychain can hold certificates for
+# several teams, so match DEVELOPMENT_TEAM instead of taking the first one.
+SIGN_IDENTITY="$(security find-identity -v -p codesigning \
+  | sed -nE 's/.*"(Developer ID Application:[^"]*)".*/\1/p' \
+  | { if [[ -n "${DEVELOPMENT_TEAM:-}" ]]; then grep -F "(${DEVELOPMENT_TEAM})" || true; else cat; fi; } \
+  | head -n 1)"
 
 echo "=========================================="
 echo " Building FinderAction Drag-and-Drop DMG "
