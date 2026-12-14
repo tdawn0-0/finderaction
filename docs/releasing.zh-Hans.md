@@ -19,6 +19,17 @@ FinderAction 支持通过官方开发者签名与公证的拖拽安装 DMG 镜�
   ./Scripts/setup-signing.sh
   ```
   *(脚本会自动在 `.release.env` 中保存 `DEVELOPMENT_TEAM` 与 `NOTARY_PROFILE=FinderActions-notary`)*。
+- 如需使用打 Tag 自动发版的 GitHub Actions，首次执行：
+  ```bash
+  ./Scripts/setup-release-secrets.sh \
+    --p12 "Developer ID Application.p12" \
+    --apple-id "you@example.com" \
+    --team-id "ABCDE12345"
+  ```
+  脚本会创建受保护的 `release` 环境、限制只有 `v*` 标签可访问，并写入
+  `APPLE_ID` / `APPLE_TEAM_ID` 环境变量，以及
+  `MACOS_CERTIFICATE_P12` / `MACOS_CERTIFICATE_PASSWORD` /
+  `APPLE_APP_PASSWORD` 环境密钥。
 
 ### 宣传网站部署环境
 - **Node.js 24** 与 **npm**。
@@ -55,7 +66,30 @@ FinderAction 支持通过官方开发者签名与公证的拖拽安装 DMG 镜�
 
 ## 3. macOS App 打包、公证与 DMG 生成
 
-### 一键全自动发版（推荐：`./Scripts/release.sh`）
+### GitHub Actions 自动发布
+推送版本 Tag 后会触发 `.github/workflows/release.yml`。流程会：
+
+1. 校验 Tag 位于 `main`、尚未发布，且与三个 Info.plist 的
+   `CFBundleShortVersionString` 一致。
+2. 在 macOS Runner 上先运行 Swift 测试（此时尚未导入签名证书）。
+3. 将 Developer ID 证书导入临时钥匙串，并创建 `FinderAction-notary` 公证档案。
+4. 执行 `./Scripts/release.sh` 完成构建、签名、公证、装订，并生成 ZIP 与 DMG。
+5. 校验产物与校验和，然后创建 GitHub Release 并上传 DMG、ZIP 及两个 `.sha256`。
+   `v1.0.8-rc.1` 这类带后缀的 Tag 会发布为预发行版。
+
+签名凭据只存在于 `release` 环境，该环境的 Tag 策略限制为 `v*`。首次配置执行
+`./Scripts/setup-release-secrets.sh`（见[首次配置](#1-首次配置与环境要求)）。
+该流程不部署网站；如页面有改动，发布后手动执行 `./Scripts/deploy-web.sh`。
+
+```bash
+git tag v1.0.8
+git push origin main v1.0.8
+```
+
+如果工作流因临时问题失败，可在 GitHub Actions 中重跑失败任务；如果源码需要修改，
+删除尚未发布的 Tag，修复后重新打 Tag。
+
+### 本地一键发布（`./Scripts/release.sh`）
 一条命令自动执行测试、编译、导出、签名校验、公证、票据装订并同时生成 ZIP 与拖拽 DMG 安装包：
 ```bash
 ./Scripts/release.sh
@@ -123,28 +157,39 @@ npm run deploy
 
 ## 5. GitHub Release 发布清单
 
-1. 提交并推送最新代码：
+第 2–3 步已由 Tag 触发的自动流程完成。
+
+1. 更新三个 Info.plist 的版本号，提交并推送：
    ```bash
    git add .
-   git commit -m "chore: release v1.0.0"
+   git commit -m "chore: release v1.0.8"
    git push origin main
    ```
-2. 打 Git Tag 并推送：
+2. 打 Tag 并推送：
    ```bash
-   git tag v1.0.0
-   git push origin v1.0.0
+   git tag v1.0.8
+   git push origin main v1.0.8
    ```
-3. 创建 GitHub Release 并上传资产：
+   发布工作流会自动构建、公证、生成校验和并创建 GitHub Release。可在 Actions
+   页面查看，或执行：
    ```bash
-   gh release create v1.0.0 \
-     build/releases/<version>-<build>-<timestamp>/FinderAction-1.0.0.dmg \
-     build/releases/<version>-<build>-<timestamp>/FinderAction-1.0.0.dmg.sha256 \
-     build/releases/<version>-<build>-<timestamp>/FinderAction-1.0.0-1.zip \
-     build/releases/<version>-<build>-<timestamp>/FinderAction-1.0.0-1.zip.sha256 \
-     --title "FinderAction v1.0.0" \
-     --notes "FinderAction 初始公开发布版本。"
+   gh run list --workflow release.yml
+   gh run watch
    ```
-4. 部署最新宣传网页以同步下载地址：
+3. 如果无法使用工作流，可本地回退：
+   ```bash
+   ./Scripts/release.sh
+   git tag v1.0.8
+   git push origin main v1.0.8
+   gh release create v1.0.8 \
+     build/releases/<version>-<build>-<timestamp>/FinderAction-1.0.8.dmg \
+     build/releases/<version>-<build>-<timestamp>/FinderAction-1.0.8.dmg.sha256 \
+     build/releases/<version>-<build>-<timestamp>/FinderAction-1.0.8-9.zip \
+     build/releases/<version>-<build>-<timestamp>/FinderAction-1.0.8-9.zip.sha256 \
+     --title "FinderAction v1.0.8" \
+     --generate-notes
+   ```
+4. 如网页有改动，部署最新宣传网页：
    ```bash
    ./Scripts/deploy-web.sh
    ```

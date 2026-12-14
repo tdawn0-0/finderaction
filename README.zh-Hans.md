@@ -28,11 +28,19 @@
 发布流程使用 Developer ID 签名、Hardened Runtime、Apple 公证、票据装订和 Gatekeeper 验证。
 
 ```bash
-./Scripts/setup-signing.sh  # 每台开发 Mac 只需执行一次
-./Scripts/release.sh        # 生成已测试、签名、公证的发布 ZIP
+./Scripts/setup-signing.sh        # 本地发版：每台开发 Mac 只需执行一次
+./Scripts/setup-release-secrets.sh --p12 ... --apple-id ... --team-id ...  # Tag 自动发版：只需配置一次
+./Scripts/release.sh              # 在本地生成已测试、签名、公证的发布 ZIP
 ```
 
-产物位于 `build/releases/`。凭据配置、流水线细节及故障排查见 [docs/releasing.md](docs/releasing.md)。
+在 `main` 上推送版本 Tag 也会触发 GitHub Actions，自动测试、签名、公证，
+并把 ZIP 与 DMG 发布到 GitHub Release：
+
+```bash
+git tag v1.0.8 && git push origin main v1.0.8
+```
+
+产物位于 `build/releases/`。凭据配置、自动/本地流水线细节及故障排查见 [docs/releasing.md](docs/releasing.md)。
 
 建议把生成的 `FinderAction.app` 放到 `/Applications`，便于扩展注册。
 

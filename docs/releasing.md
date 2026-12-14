@@ -19,6 +19,17 @@ FinderAction is distributed outside the Mac App Store as a notarized drag-and-dr
   ./Scripts/setup-signing.sh
   ```
   This creates the ignored `.release.env` file with `DEVELOPMENT_TEAM` and `NOTARY_PROFILE=FinderActions-notary`.
+- For tag-triggered GitHub Actions releases, configure the repository once:
+  ```bash
+  ./Scripts/setup-release-secrets.sh \
+    --p12 "Developer ID Application.p12" \
+    --apple-id "you@example.com" \
+    --team-id "ABCDE12345"
+  ```
+  This creates the protected `release` environment, limits it to `v*` tags,
+  and stores `APPLE_ID` / `APPLE_TEAM_ID` as environment variables plus
+  `MACOS_CERTIFICATE_P12` / `MACOS_CERTIFICATE_PASSWORD` /
+  `APPLE_APP_PASSWORD` as environment secrets.
 
 ### For Promotional Web Deployment
 - **Node.js 24** and **npm**.
@@ -55,8 +66,37 @@ Keys to update:
 
 ## 3. macOS App Packaging & Release
 
-### One-Click Full Release (`./Scripts/release.sh`)
-To run tests, build, export, sign, notarize, staple, and generate both the ZIP and DMG:
+### GitHub Actions Release (automatic)
+Pushing a version tag runs `.github/workflows/release.yml`. The workflow:
+
+1. Checks that the tag is on `main`, is not already released, and matches
+   `CFBundleShortVersionString` in all three Info.plists.
+2. Runs the Swift tests without the signing certificate on a macOS runner.
+3. Imports the Developer ID certificate into a temporary Keychain and stores a
+   `FinderAction-notary` profile for the job.
+4. Runs `./Scripts/release.sh` to build, sign, notarize, staple, and produce the
+   ZIP and DMG.
+5. Validates both artifacts and their checksums, then publishes a GitHub Release
+   with the DMG, ZIP, and both `.sha256` files. A tag such as
+   `v1.0.8-rc.1` publishes as a prerelease.
+
+The signing credentials are only available to the `release` environment, whose
+tag policy is limited to `v*`. Configure it once with
+`./Scripts/setup-release-secrets.sh` (see [One-Time Prerequisites](#1-one-time-prerequisites)).
+The website is not deployed by this workflow; run `./Scripts/deploy-web.sh`
+after the release if the landing page changed.
+
+```bash
+git tag v1.0.8
+git push origin main v1.0.8
+```
+
+To fix a failed workflow without changing the source, re-run the failed job from
+the GitHub Actions run. If the source needs a change, delete the unreleased tag
+and create it again after the fix.
+
+### One-Click Local Release (`./Scripts/release.sh`)
+To run tests, build, export, sign, notarize, staple, and generate both the ZIP and DMG on this Mac:
 ```bash
 ./Scripts/release.sh
 ```
@@ -124,28 +164,39 @@ What this does:
 
 ## 5. GitHub Release Checklist
 
-1. Commit and push any release changes:
+The tag-triggered workflow performs steps 2–3 automatically.
+
+1. Bump the version in all three Info.plists, commit, and push:
    ```bash
    git add .
-   git commit -m "chore: release v1.0.0"
+   git commit -m "chore: release v1.0.8"
    git push origin main
    ```
-2. Create and push Git tag:
+2. Push the version tag:
    ```bash
-   git tag v1.0.0
-   git push origin v1.0.0
+   git tag v1.0.8
+   git push origin main v1.0.8
    ```
-3. Create GitHub Release:
+   The release workflow builds, notarizes, checksums, and publishes the GitHub
+   Release. Watch it with:
    ```bash
-   gh release create v1.0.0 \
-     build/releases/<version>-<build>-<timestamp>/FinderAction-1.0.0.dmg \
-     build/releases/<version>-<build>-<timestamp>/FinderAction-1.0.0.dmg.sha256 \
-     build/releases/<version>-<build>-<timestamp>/FinderAction-1.0.0-1.zip \
-     build/releases/<version>-<build>-<timestamp>/FinderAction-1.0.0-1.zip.sha256 \
-     --title "FinderAction v1.0.0" \
-     --notes "Initial public release of FinderActions."
+   gh run list --workflow release.yml
+   gh run watch
    ```
-4. Deploy the latest website:
+3. If the workflow is unavailable, use the local fallback:
+   ```bash
+   ./Scripts/release.sh
+   git tag v1.0.8
+   git push origin main v1.0.8
+   gh release create v1.0.8 \
+     build/releases/<version>-<build>-<timestamp>/FinderAction-1.0.8.dmg \
+     build/releases/<version>-<build>-<timestamp>/FinderAction-1.0.8.dmg.sha256 \
+     build/releases/<version>-<build>-<timestamp>/FinderAction-1.0.8-9.zip \
+     build/releases/<version>-<build>-<timestamp>/FinderAction-1.0.8-9.zip.sha256 \
+     --title "FinderAction v1.0.8" \
+     --generate-notes
+   ```
+4. Deploy the latest website if it changed:
    ```bash
    ./Scripts/deploy-web.sh
    ```

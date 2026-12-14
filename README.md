@@ -28,11 +28,19 @@ The build also verifies that the Host binary does not link SwiftUI.
 Releases use Developer ID signing, Hardened Runtime, Apple notarization, ticket stapling, and Gatekeeper validation.
 
 ```bash
-./Scripts/setup-signing.sh  # once per development Mac
-./Scripts/release.sh        # tested, signed, notarized release ZIP
+./Scripts/setup-signing.sh        # once per development Mac for local releases
+./Scripts/setup-release-secrets.sh --p12 ... --apple-id ... --team-id ...  # once for tag releases
+./Scripts/release.sh              # local tested, signed, notarized release ZIP
 ```
 
-Release artifacts are written to `build/releases/`. See [docs/releasing.md](docs/releasing.md) for credential setup, pipeline details, and troubleshooting.
+Pushing a version tag on `main` also triggers GitHub Actions to test, sign,
+notarize, and publish the ZIP and DMG to a GitHub Release:
+
+```bash
+git tag v1.0.8 && git push origin main v1.0.8
+```
+
+Release artifacts are written to `build/releases/`. See [docs/releasing.md](docs/releasing.md) for credential setup, automatic/local pipelines, and troubleshooting.
 
 Copy the built `FinderAction.app` to `/Applications` for everyday use (helps FinderSync registration).
 
