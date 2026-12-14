@@ -40,7 +40,31 @@
 git tag v1.0.8 && git push origin main v1.0.8
 ```
 
-产物位于 `build/releases/`。凭据配置、自动/本地流水线细节及故障排查见 [docs/releasing.md](docs/releasing.md)。
+### 自动发布
+
+在 `main` 上推送版本 Tag 会运行 [`.github/workflows/release.yml`](.github/workflows/release.yml)：
+校验 Tag 与三个 Info.plist 版本，先在没有证书的环境运行测试，再在受保护的 `release`
+环境中完成 App 与 DMG 的签名、公证，发布 GitHub Release，随后把 `web/` 宣传站部署到
+Cloudflare Workers。带后缀的预发行 Tag（如 `v1.0.9-rc.1`）只发布 GitHub 预发行版，
+不部署网站。
+
+首次配置 GitHub：
+
+```bash
+./Scripts/setup-release-secrets.sh --p12 ... --apple-id ... --team-id ...
+
+gh variable set CLOUDFLARE_ACCOUNT_ID --env release
+gh secret set CLOUDFLARE_API_TOKEN --env release
+gh variable set CLOUDFLARE_DEPLOY_ENABLED --body true
+```
+
+在 **My Profile → API Tokens** 创建 Cloudflare Token，账号权限选择
+**Workers Scripts: Edit**，Zone 权限选择 **Workers Routes: Edit**、**DNS: Edit** 和
+**Zone: Read**，并限定到账号与 `jyeu.xyz` 区域。`release` 环境只允许 `v*` Tag 访问。
+在 `CLOUDFLARE_DEPLOY_ENABLED` 为 `true` 之前，网站部署任务会被跳过。完整配置见
+[docs/releasing.zh-Hans.md](docs/releasing.zh-Hans.md)。
+
+产物位于 `build/releases/`。也可以继续手动部署网站：`./Scripts/deploy-web.sh`。
 
 建议把生成的 `FinderAction.app` 放到 `/Applications`，便于扩展注册。
 

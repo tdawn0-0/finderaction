@@ -40,7 +40,29 @@ notarize, and publish the ZIP and DMG to a GitHub Release:
 git tag v1.0.8 && git push origin main v1.0.8
 ```
 
-Release artifacts are written to `build/releases/`. See [docs/releasing.md](docs/releasing.md) for credential setup, automatic/local pipelines, and troubleshooting.
+### Automatic releases
+
+Tagging a version on `main` runs [`.github/workflows/release.yml`](.github/workflows/release.yml). It checks the tag and Info.plist versions, tests without the certificate, signs and notarizes both the app and DMG in the protected `release` environment, publishes the GitHub Release, and then deploys the landing page in `web/` to Cloudflare Workers. Prerelease tags (for example `v1.0.9-rc.1`) publish a GitHub prerelease but skip the website deployment.
+
+One-time GitHub setup:
+
+```bash
+./Scripts/setup-release-secrets.sh --p12 ... --apple-id ... --team-id ...
+
+gh variable set CLOUDFLARE_ACCOUNT_ID --env release
+gh secret set CLOUDFLARE_API_TOKEN --env release
+gh variable set CLOUDFLARE_DEPLOY_ENABLED --body true
+```
+
+Create the Cloudflare token under **My Profile → API Tokens** with account
+**Workers Scripts: Edit** and zone **Workers Routes: Edit**, **DNS: Edit**, and
+**Zone: Read**, scoped to the account and the `jyeu.xyz` zone. The `release`
+environment only allows `v*` tags. The deploy job stays skipped until
+`CLOUDFLARE_DEPLOY_ENABLED` is `true`. See [docs/releasing.md](docs/releasing.md) for the
+complete setup.
+
+Release artifacts are written to `build/releases/`. The website can still be
+deployed manually with `./Scripts/deploy-web.sh`.
 
 Copy the built `FinderAction.app` to `/Applications` for everyday use (helps FinderSync registration).
 

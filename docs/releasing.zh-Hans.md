@@ -30,6 +30,15 @@ FinderAction 支持通过官方开发者签名与公证的拖拽安装 DMG 镜�
   `APPLE_ID` / `APPLE_TEAM_ID` 环境变量，以及
   `MACOS_CERTIFICATE_P12` / `MACOS_CERTIFICATE_PASSWORD` /
   `APPLE_APP_PASSWORD` 环境密钥。配置完成后请删除 `.p12` 文件，GitHub 已保存证书。
+- 如需自动部署 Cloudflare 网站，在 **My Profile → API Tokens** 创建 Token：
+  账号权限 **Workers Scripts: Edit**，Zone 权限 **Workers Routes: Edit**、
+  **DNS: Edit** 和 **Zone: Read**，并限定到账号及 `jyeu.xyz` 区域。然后写入：
+  ```bash
+  gh variable set CLOUDFLARE_ACCOUNT_ID --env release
+  gh secret set CLOUDFLARE_API_TOKEN --env release
+  gh variable set CLOUDFLARE_DEPLOY_ENABLED --body true
+  ```
+  只有仓库变量 `CLOUDFLARE_DEPLOY_ENABLED` 为 `true` 时才会执行网站部署任务。
 
 ### 宣传网站部署环境
 - **Node.js 24** 与 **npm**。
@@ -76,10 +85,14 @@ FinderAction 支持通过官方开发者签名与公证的拖拽安装 DMG 镜�
 4. 执行 `./Scripts/release.sh` 完成构建、签名、公证、装订，并生成 ZIP 与 DMG。
 5. 校验产物与校验和，然后创建 GitHub Release 并上传 DMG、ZIP 及两个 `.sha256`。
    `v1.0.8-rc.1` 这类带后缀的 Tag 会发布为预发行版。
+6. 正式版发布后运行网站检查，并把 `web/` 部署到 Cloudflare Workers
+   （`finderaction.jyeu.xyz`）。
 
 签名凭据只存在于 `release` 环境，该环境的 Tag 策略限制为 `v*`。首次配置执行
-`./Scripts/setup-release-secrets.sh`（见[首次配置](#1-首次配置与环境要求)）。
-该流程不部署网站；如页面有改动，发布后手动执行 `./Scripts/deploy-web.sh`。
+`./Scripts/setup-release-secrets.sh`，并按上文写入 Cloudflare `gh` 配置
+（见[首次配置](#1-首次配置与环境要求)）。网站部署需要同一环境中的
+`CLOUDFLARE_API_TOKEN`（密钥）和 `CLOUDFLARE_ACCOUNT_ID`（环境变量）；只有正式版
+Tag 且仓库变量 `CLOUDFLARE_DEPLOY_ENABLED` 为 `true` 时才会执行。
 
 ```bash
 git tag v1.0.8
@@ -137,6 +150,8 @@ build/releases/<version>-<build>-<timestamp>/
 
 宣传网页位于 `web/` 目录，采用 Vite + React 19 + Tailwind CSS v4 架构，部署在 **Cloudflare Workers with Static Assets** 平台。
 
+正式版本 Tag 在 GitHub Release 发布后会自动部署网站。手动部署或无需发版时，可使用以下命令。
+
 ### 一键部署脚本
 ```bash
 ./Scripts/deploy-web.sh
@@ -189,7 +204,7 @@ npm run deploy
      --title "FinderAction v1.0.8" \
      --generate-notes
    ```
-4. 如网页有改动，部署最新宣传网页：
+4. 正式版 Tag 会自动部署网站。如果需要在没有 Release 的情况下手动部署，或自动任务失败，可执行：
    ```bash
    ./Scripts/deploy-web.sh
    ```

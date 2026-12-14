@@ -31,6 +31,17 @@ FinderAction is distributed outside the Mac App Store as a notarized drag-and-dr
   `MACOS_CERTIFICATE_P12` / `MACOS_CERTIFICATE_PASSWORD` /
   `APPLE_APP_PASSWORD` as environment secrets. Delete the `.p12` after the
   setup; GitHub has the certificate.
+- For the automatic Cloudflare deployment, create an API token at
+  **My Profile → API Tokens** with account **Workers Scripts: Edit** and zone
+  **Workers Routes: Edit**, **DNS: Edit**, and **Zone: Read**, scoped to the
+  account and the `jyeu.xyz` zone. Then store it in the release environment:
+  ```bash
+  gh variable set CLOUDFLARE_ACCOUNT_ID --env release
+  gh secret set CLOUDFLARE_API_TOKEN --env release
+  gh variable set CLOUDFLARE_DEPLOY_ENABLED --body true
+  ```
+  The deploy job is skipped unless the repository variable
+  `CLOUDFLARE_DEPLOY_ENABLED` is `true`.
 
 ### For Promotional Web Deployment
 - **Node.js 24** and **npm**.
@@ -80,12 +91,16 @@ Pushing a version tag runs `.github/workflows/release.yml`. The workflow:
 5. Validates both artifacts and their checksums, then publishes a GitHub Release
    with the DMG, ZIP, and both `.sha256` files. A tag such as
    `v1.0.8-rc.1` publishes as a prerelease.
+6. For a stable release, runs the web checks and deploys `web/` to Cloudflare
+   Workers at `finderaction.jyeu.xyz`.
 
 The signing credentials are only available to the `release` environment, whose
 tag policy is limited to `v*`. Configure it once with
-`./Scripts/setup-release-secrets.sh` (see [One-Time Prerequisites](#1-one-time-prerequisites)).
-The website is not deployed by this workflow; run `./Scripts/deploy-web.sh`
-after the release if the landing page changed.
+`./Scripts/setup-release-secrets.sh` and the Cloudflare `gh` commands above
+(see [One-Time Prerequisites](#1-one-time-prerequisites)). The website deployment
+needs `CLOUDFLARE_API_TOKEN` (secret) and `CLOUDFLARE_ACCOUNT_ID` (environment
+variable) in the same environment, and runs only for stable tags when the
+repository variable `CLOUDFLARE_DEPLOY_ENABLED` is `true`.
 
 ```bash
 git tag v1.0.8
@@ -144,6 +159,8 @@ If you already have a built `FinderAction.app` and only want to create or recrea
 
 The landing page in `web/` is powered by Vite, React 19, Tailwind CSS v4, and deployed directly to **Cloudflare Workers with Static Assets** bound to custom domain `finderaction.jyeu.xyz`.
 
+Stable version tags deploy the site automatically after the GitHub Release is published. Use the commands below for a manual deployment or to deploy without a release.
+
 ### One-Click Script
 ```bash
 ./Scripts/deploy-web.sh
@@ -197,7 +214,8 @@ The tag-triggered workflow performs steps 2–3 automatically.
      --title "FinderAction v1.0.8" \
      --generate-notes
    ```
-4. Deploy the latest website if it changed:
+4. The release workflow deploys the website for stable tags. If you need to
+   deploy without a release, or the automatic job failed, run:
    ```bash
    ./Scripts/deploy-web.sh
    ```
