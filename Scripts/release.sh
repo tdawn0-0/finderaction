@@ -20,6 +20,17 @@ fi
 DEVELOPMENT_TEAM="${DEVELOPMENT_TEAM:-}"
 NOTARY_PROFILE="${NOTARY_PROFILE:-FinderActions-notary}"
 
+SKIP_TESTS=false
+for arg in "$@"; do
+  case "$arg" in
+    --skip-tests) SKIP_TESTS=true ;;
+    *)
+      echo "Usage: $0 [--skip-tests]" >&2
+      exit 1
+      ;;
+  esac
+done
+
 require_tool() {
   if ! command -v "$1" >/dev/null 2>&1; then
     echo "Required tool not found: $1" >&2
@@ -62,7 +73,8 @@ if [[ ! "$NOTARY_PROFILE" =~ ^[A-Za-z0-9._-]+$ ]]; then
   exit 1
 fi
 
-if ! security find-identity -v -p codesigning | grep -q 'Developer ID Application'; then
+identities="$(security find-identity -v -p codesigning)"
+if ! grep -q 'Developer ID Application' <<< "$identities"; then
   echo "No Developer ID Application certificate was found in the Keychain." >&2
   echo "Run Scripts/setup-signing.sh first." >&2
   exit 1
@@ -109,7 +121,11 @@ fi
 mkdir -p "$RELEASE_DIR"
 
 echo "[1/8] Running tests"
-"$SCRIPT_DIR/test.sh"
+if [[ "$SKIP_TESTS" == true ]]; then
+  echo "Skipping tests (--skip-tests): run them before signing."
+else
+  "$SCRIPT_DIR/test.sh"
+fi
 
 echo "[2/8] Generating the Xcode project"
 xcodegen generate \

@@ -120,7 +120,6 @@ jobs:
         run: |
           set -euo pipefail
           ./Scripts/test.sh
-          swift build --package-path . --scratch-path build/SwiftPMProducts
 
       - name: install signing certificate
         env:
@@ -178,7 +177,7 @@ jobs:
           security unlock-keychain -p "$KEYCHAIN_PASSWORD" "$KEYCHAIN_PATH"
           security list-keychains -d user -s "$KEYCHAIN_PATH"
           security default-keychain -s "$KEYCHAIN_PATH"
-          ./Scripts/release.sh
+          ./Scripts/release.sh --skip-tests
 
       - name: collect release artifacts
         env:
