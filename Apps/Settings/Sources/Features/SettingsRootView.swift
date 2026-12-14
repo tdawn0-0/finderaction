@@ -23,6 +23,7 @@ struct SettingsRootView: View {
             switch state.selectedSection {
             case .actions: ActionsSettingsView()
             case .applications: ApplicationsSettingsView()
+            case .sharing: SharingSettingsView()
             case .logs: LogsSettingsView()
             case .permissions: PermissionsSettingsView()
             case .general: GeneralSettingsView()

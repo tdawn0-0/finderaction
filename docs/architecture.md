@@ -14,7 +14,7 @@ There are two resident roles and one ephemeral UI role:
 
 1. **Host** (`com.finderactions.host`) — not sandboxed
 
-   Owns configuration reload, script files, execution (application / shell / terminal / AppleScript), menu-snapshot publishing, logs, IPC, and a lightweight AppKit status menu. It neither imports nor links SwiftUI.
+   Owns configuration reload, script files, execution (application / shell / terminal / AppleScript / R2 upload), menu-snapshot publishing, logs, IPC, and a lightweight AppKit status menu. It neither imports nor links SwiftUI.
 
 2. **Settings** (`com.finderactions.host.Settings`) — not sandboxed, on demand
 
@@ -48,6 +48,7 @@ Right-click → Extension filters snapshot by selection → user picks item
   manifest.json
   Actions/*.zsh
   logs/exec.jsonl
+  r2.json              # opt-in sharing credentials, owner-only permissions
 ```
 
 ## Targets

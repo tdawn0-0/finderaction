@@ -97,6 +97,19 @@ Finder 始终只显示一个通用的“在终端中打开”；每个已选编�
 （见 [ADR 0001](docs/adr/0001-authenticated-host-ipc.md)），这个确认可以防止其他应用在你不知情时借
 FinderAction 移动文件。可在 **设置 → 通用 → 移动到此处前确认** 中关闭。
 
+## 用 Cloudflare R2 分享文件
+
+在 **设置 → 分享** 中填写 R2 存储桶、API 令牌（对象读取和写入权限）以及存储桶绑定的自定义域名。
+之后在访达中右键一个或多个文件，选择 **上传到 Cloudflare R2**，文件会直接上传到 R2，
+分享链接会复制到剪贴板（每行一个）。
+
+链接使用你绑定的自定义域名，例如
+`https://files.example.com/shared/2026/12/14/a1b2c3d4-Report.pdf`。存储桶必须通过该域名公开可读。
+凭据只保存在本机的 `~/Library/Application Support/FinderActions/r2.json`，权限为仅当前用户可读写；
+不会写入动作清单或导出的动作包。只有你主动选择该动作时才会上传。单个文件上限为 5 GiB。
+
+配置步骤、对象键格式和故障排查见 [R2 分享指南](docs/r2-sharing.zh-Hans.md)。
+
 ## 编写 Shell 动作
 
 脚本目录：
@@ -122,7 +135,7 @@ FinderAction 移动文件。可在 **设置 → 通用 → 移动到此处前确
 | `FA_CONTAINER` | 容器路径 |
 | `FA_ACTION_ID` | 动作 id |
 
-详见 [docs/architecture.md](docs/architecture.md)、[docs/ipc.md](docs/ipc.md)、[docs/scripting.md](docs/scripting.md)、[docs/troubleshooting.md](docs/troubleshooting.md) 与 [docs/releasing.zh-Hans.md](docs/releasing.zh-Hans.md)（打包公证与网站部署）。
+详见 [docs/architecture.md](docs/architecture.md)、[docs/ipc.md](docs/ipc.md)、[docs/scripting.md](docs/scripting.md)、[docs/troubleshooting.md](docs/troubleshooting.md)、[docs/r2-sharing.zh-Hans.md](docs/r2-sharing.zh-Hans.md) 与 [docs/releasing.zh-Hans.md](docs/releasing.zh-Hans.md)（打包公证与网站部署）。
 
 ## 创建自己的 Finder 工作流程
 
@@ -150,15 +163,16 @@ Settings helper（SwiftUI，关窗即退出）
               ▼
 Host（AppKit、非沙盒）          FinderSync（沙盒、极薄）
   配置 / 脚本 / 日志       ←→      只渲染快照菜单
-  执行 app/shell/终端              只转发 actionId + 路径
+  执行 app/shell/终端/R2            只转发 actionId + 路径
   发布菜单快照                     不跑 Process / 脚本
 ```
 
 ## 隐私
 
-- 无遥测、无账号、Host 不发起业务网络请求  
-- 扩展不读文件内容、不上传  
-- 日志仅本地，可一键清空  
+- 无遥测、无账号；Host 默认不发起业务网络请求
+- 只有配置并运行 R2 上传动作时才会联网
+- 扩展不读文件内容、不上传
+- 日志仅本地，可一键清空
 
 ## 许可证
 

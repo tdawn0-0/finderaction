@@ -69,15 +69,25 @@ public final class ActionExecutor: @unchecked Sendable {
     public let store: ManifestStore
     public let cutBuffer: CutBuffer
     private let writePasteboardURLs: @Sendable ([String]) -> Void
+    private let writePasteboardText: @Sendable (String) -> Void
+    private let r2ConfigurationStore: R2ConfigurationStore
+    private let r2Uploader: R2Uploader
 
     public init(
         store: ManifestStore,
         cutBuffer: CutBuffer = CutBuffer(),
-        writePasteboardURLs: @escaping @Sendable ([String]) -> Void = ActionExecutor.defaultWritePasteboardURLs
+        writePasteboardURLs: @escaping @Sendable ([String]) -> Void = ActionExecutor.defaultWritePasteboardURLs,
+        writePasteboardText: @escaping @Sendable (String) -> Void = ActionExecutor.defaultWritePasteboardText,
+        r2ConfigurationStore: R2ConfigurationStore? = nil,
+        r2Uploader: R2Uploader = R2Uploader()
     ) {
         self.store = store
         self.cutBuffer = cutBuffer
         self.writePasteboardURLs = writePasteboardURLs
+        self.writePasteboardText = writePasteboardText
+        self.r2ConfigurationStore = r2ConfigurationStore
+            ?? R2ConfigurationStore(directory: store.fileURL.deletingLastPathComponent())
+        self.r2Uploader = r2Uploader
     }
 
     /// Mirrors the cut selection onto the system pasteboard so Finder's native
@@ -88,6 +98,16 @@ public final class ActionExecutor: @unchecked Sendable {
             let pasteboard = NSPasteboard.general
             pasteboard.clearContents()
             pasteboard.writeObjects(urls)
+        }
+        if Thread.isMainThread { write() } else { DispatchQueue.main.sync { write() } }
+    }
+
+    /// Copies share links; same main-thread serialization as the cut pasteboard.
+    public static let defaultWritePasteboardText: @Sendable (String) -> Void = { text in
+        let write = {
+            let pasteboard = NSPasteboard.general
+            pasteboard.clearContents()
+            pasteboard.setString(text, forType: .string)
         }
         if Thread.isMainThread { write() } else { DispatchQueue.main.sync { write() } }
     }
@@ -124,12 +144,20 @@ public final class ActionExecutor: @unchecked Sendable {
         return execute(action: action, paths: request.paths, containerPath: request.containerPath)
     }
 
-    // MARK: - Built-in (Cut)
+    // MARK: - Built-in
 
     private func runBuiltin(action: ActionDefinition, rawPaths: [String], resolvedPaths: [String]) -> ExecResult {
-        guard let builtin = CutBuiltinID(rawValue: action.builtinId ?? "") else {
-            return ExecResult(success: false, summary: "Unsupported built-in action '\(action.builtinId ?? "?")'", exitCode: 1)
+        let builtinID = action.builtinId ?? ""
+        if let builtin = CutBuiltinID(rawValue: builtinID) {
+            return runCutBuiltin(builtin, rawPaths: rawPaths, resolvedPaths: resolvedPaths)
         }
+        if builtinID == R2BuiltinID.upload.rawValue {
+            return runR2Upload(paths: resolvedPaths)
+        }
+        return ExecResult(success: false, summary: "Unsupported built-in action '\(builtinID.isEmpty ? "?" : builtinID)'", exitCode: 1)
+    }
+
+    private func runCutBuiltin(_ builtin: CutBuiltinID, rawPaths: [String], resolvedPaths: [String]) -> ExecResult {
         switch builtin {
         case .cut:
             // Never fall back to the container: cutting needs an explicit selection.
@@ -160,6 +188,104 @@ public final class ActionExecutor: @unchecked Sendable {
                 : String.localizedStringWithFormat(NSLocalizedString("Cleared %lld cut item(s)", comment: "Clear cut summary"), Int64(cleared))
             return ExecResult(success: true, summary: summary)
         }
+    }
+
+    // MARK: - R2 sharing
+
+    private func runR2Upload(paths: [String]) -> ExecResult {
+        let configuration: R2Configuration
+        do {
+            guard let stored = try r2ConfigurationStore.load() else {
+                return ExecResult(
+                    success: false,
+                    summary: String(localized: "Cloudflare R2 is not configured."),
+                    exitCode: 1
+                )
+            }
+            configuration = stored
+        } catch {
+            return ExecResult(
+                success: false,
+                summary: String.localizedStringWithFormat(
+                    NSLocalizedString("Could not read Cloudflare R2 settings: %@", comment: "R2 settings read failure"),
+                    error.localizedDescription
+                ),
+                exitCode: 1
+            )
+        }
+        guard configuration.isEnabled else {
+            return ExecResult(
+                success: false,
+                summary: String(localized: "Cloudflare R2 sharing is disabled."),
+                exitCode: 1
+            )
+        }
+        if let validationError = configuration.validationError {
+            return ExecResult(
+                success: false,
+                summary: String(localized: String.LocalizationValue(validationError)),
+                exitCode: 1
+            )
+        }
+        guard !paths.isEmpty else {
+            return ExecResult(
+                success: false,
+                summary: String(localized: "Select at least one file to upload."),
+                exitCode: 1
+            )
+        }
+
+        var links: [String] = []
+        var failures: [String] = []
+        for path in paths {
+            let url = URL(fileURLWithPath: path)
+            let key = R2ObjectKey.make(
+                fileName: url.lastPathComponent,
+                prefix: configuration.keyPrefix
+            )
+            do {
+                let object = try r2Uploader.upload(
+                    fileURL: url,
+                    key: key,
+                    configuration: configuration,
+                    now: Date()
+                )
+                links.append(object.shareURL)
+            } catch {
+                failures.append("\(url.lastPathComponent): \(error.localizedDescription)")
+            }
+        }
+
+        if !links.isEmpty {
+            writePasteboardText(links.joined(separator: "\n"))
+        }
+
+        let summary: String
+        if failures.isEmpty {
+            summary = String.localizedStringWithFormat(
+                NSLocalizedString("Uploaded %lld file(s) and copied link", comment: "R2 upload success summary"),
+                Int64(links.count)
+            )
+        } else if links.isEmpty {
+            summary = String.localizedStringWithFormat(
+                NSLocalizedString("Upload failed: %@", comment: "R2 upload failure summary"),
+                failures.first ?? String(localized: "Unknown error")
+            )
+        } else {
+            summary = String.localizedStringWithFormat(
+                NSLocalizedString("Uploaded %lld, %lld failed", comment: "R2 partial upload summary"),
+                Int64(links.count),
+                Int64(failures.count)
+            )
+        }
+
+        return ExecResult(
+            success: failures.isEmpty,
+            summary: summary,
+            exitCode: failures.isEmpty ? 0 : 1,
+            stdout: links.joined(separator: "\n"),
+            stderr: failures.joined(separator: "\n")
+        )
     }
 
     private func cutMoveExecResult(_ result: CutMoveResult) -> ExecResult {

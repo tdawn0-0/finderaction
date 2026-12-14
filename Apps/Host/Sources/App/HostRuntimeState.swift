@@ -12,6 +12,7 @@ final class HostRuntimeState {
     private(set) var notificationMode: ExecutionNotificationMode = .all
     private(set) var cutEnabled = true
     private(set) var confirmMoveHere = true
+    private(set) var r2Configuration = R2Configuration.empty
     let cutBuffer: CutBuffer
     static let maximumConcurrentExecutions = 16
     private(set) var activeExecutions: [String: ActiveExecution] = [:]
@@ -22,16 +23,18 @@ final class HostRuntimeState {
     let store: ManifestStore
     let logStore: ExecLogStore
     let executor: ActionExecutor
+    private let r2ConfigurationStore: R2ConfigurationStore
 
     var effectiveManifest: ActionManifest {
         let withOpenWith = OpenWithActions.compose(baseManifest: manifest, settings: openWithSettings)
         let count = cutBuffer.count
-        return CutActions.compose(
+        let withCut = CutActions.compose(
             baseManifest: withOpenWith,
             enabled: cutEnabled,
             cutCount: count,
             labels: SharedConfiguration.localizedCutLabels(count: count)
         )
+        return R2Actions.compose(baseManifest: withCut, configuration: r2Configuration)
     }
 
     var needsOnboarding: Bool {
@@ -52,7 +55,14 @@ final class HostRuntimeState {
         self.logStore = logStore ?? ExecLogStore(directory: logsDirectory)
         let buffer = CutBuffer()
         self.cutBuffer = buffer
-        self.executor = ActionExecutor(store: store, cutBuffer: buffer, writePasteboardURLs: writePasteboardURLs)
+        let r2Store = R2ConfigurationStore(directory: store.fileURL.deletingLastPathComponent())
+        self.r2ConfigurationStore = r2Store
+        self.executor = ActionExecutor(
+            store: store,
+            cutBuffer: buffer,
+            writePasteboardURLs: writePasteboardURLs,
+            r2ConfigurationStore: r2Store
+        )
         loadPreferences()
     }
 
@@ -126,6 +136,7 @@ final class HostRuntimeState {
         notificationsEnabled = notificationMode != .off
         cutEnabled = SharedConfiguration.loadCutEnabled(preferences: preferences)
         confirmMoveHere = SharedConfiguration.loadConfirmMoveHere(preferences: preferences)
+        r2Configuration = (try? r2ConfigurationStore.load())?.normalized() ?? .empty
         if !cutEnabled { cutBuffer.clear() }
     }
 

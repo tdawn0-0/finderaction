@@ -45,6 +45,7 @@ let package = Package(
                 "Tests/AppIntegrationTests/LiveTestSessionTests.swift",
                 "Tests/AppIntegrationTests/LogsRefreshTests.swift",
                 "Tests/AppIntegrationTests/IPCResponsivenessTests.swift",
+                "Tests/AppIntegrationTests/R2ConfigurationTests.swift",
             ]
         ),
         .executableTarget(

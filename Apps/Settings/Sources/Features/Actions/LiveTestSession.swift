@@ -83,6 +83,12 @@ final class LiveTestSession {
             description = "/usr/bin/osascript — faPaths, faContainer, faActionId are supplied."
         } else if action.type == .application {
             description = "Launch application: \(action.application?.bundleId ?? action.application?.pathFallback ?? "")"
+        } else if action.type == .builtin {
+            if action.builtinId == R2BuiltinID.upload.rawValue {
+                description = String(localized: "Upload selected files to Cloudflare R2 and copy the share link.")
+            } else {
+                description = "\(String(localized: "Built-in action")): \(action.builtinId ?? "—")"
+            }
         } else { description = "Launch terminal at \(cwd)" }
         let context = SelectionContext(paths: paths, isDirectory: paths.isEmpty ? [] : folders)
         let reason: String

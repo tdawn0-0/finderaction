@@ -69,7 +69,10 @@ public enum ActionAuthoring {
         case .application:
             guard let app = action.application, !app.bundleId.isEmpty || !(app.pathFallback ?? "").isEmpty else { return "Choose an application." }
         case .builtin:
-            if CutBuiltinID(rawValue: action.builtinId ?? "") == nil { return "This built-in action is not supported." }
+            let builtinID = action.builtinId ?? ""
+            if CutBuiltinID(rawValue: builtinID) == nil, R2BuiltinID(rawValue: builtinID) == nil {
+                return "This built-in action is not supported."
+            }
         case .terminal: break
         }
         return nil

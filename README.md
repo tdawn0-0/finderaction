@@ -113,6 +113,23 @@ authenticated yet (see [ADR 0001](docs/adr/0001-authenticated-host-ipc.md)), so 
 prompt keeps other apps from moving files through FinderAction without you noticing.
 Turn it off in **Settings → General → Confirm Before Move Here**.
 
+## Share files with Cloudflare R2
+
+Configure **Settings → Sharing** with an R2 bucket, an API token (Object Read &
+Write), and the bucket's custom domain. Then right-click one or more files and
+choose **Upload to Cloudflare R2**. The files are uploaded directly to R2 and the
+share links are copied to the clipboard, one per line.
+
+Links use your bound custom domain, for example
+`https://files.example.com/shared/2026/12/14/a1b2c3d4-Report.pdf`. The bucket must
+be publicly readable through that domain. Credentials stay local in
+`~/Library/Application Support/FinderActions/r2.json` with owner-only permissions;
+they are never written to the manifest or exported action packages. Uploads only
+run when you choose the action. Single files are limited to 5 GiB.
+
+See [the R2 sharing guide](docs/r2-sharing.md) for setup, link format, and
+troubleshooting.
+
 ## Write a shell action
 
 Scripts live in:
@@ -194,17 +211,18 @@ Settings helper (SwiftUI, exits on close)
              ▼
 Host (AppKit, not sandboxed)    FinderSync (sandboxed, thin)
   config, scripts, logs     ←→    render snapshot menu only
-  execute app/shell/term          forward actionId + paths
+  execute app/shell/term/R2       forward actionId + paths
   publish menu snapshot           no Process / no script run
 ```
 
 IPC uses `DistributedNotificationCenter` (JSON v1 payloads). The extension keeps its own cached copy of the last snapshot.
 
-See [docs/architecture.md](docs/architecture.md), [docs/ipc.md](docs/ipc.md), [docs/scripting.md](docs/scripting.md), [docs/troubleshooting.md](docs/troubleshooting.md), and [docs/releasing.md](docs/releasing.md) (App release & Web deployment).
+See [docs/architecture.md](docs/architecture.md), [docs/ipc.md](docs/ipc.md), [docs/scripting.md](docs/scripting.md), [docs/troubleshooting.md](docs/troubleshooting.md), [docs/r2-sharing.md](docs/r2-sharing.md), and [docs/releasing.md](docs/releasing.md) (App release & Web deployment).
 
 ## Privacy
 
-- No telemetry, no account, no network client in Host
+- No telemetry and no account
+- Network access only when you configure and run the R2 upload action
 - Extension does not read file contents or upload paths
 - Execution logs are local only (Settings → Logs → Clear)
 

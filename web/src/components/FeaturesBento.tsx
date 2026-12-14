@@ -1,5 +1,5 @@
 import React from 'react';
-import { Check, ArrowRight, Package } from 'lucide-react';
+import { Check, ArrowRight, Package, CloudUpload, Link2 } from 'lucide-react';
 import type { Language } from '../types';
 import { translations } from '../i18n';
 
@@ -81,6 +81,25 @@ export const FeaturesBento: React.FC<FeaturesBentoProps> = ({ lang }) => {
             </div>
             <ArrowRight className="w-4 h-4 text-[var(--color-ink-3)]" />
             <span className="sale-tag">Disabled draft</span>
+          </div>
+        );
+
+      case 'r2':
+        return (
+          <div className="fit-art">
+            <div className="flex flex-col items-stretch gap-2.5">
+              <div className="rounded-[12px] bg-[var(--color-surface)] shadow-[0_0_0_1px_var(--color-line)] px-3 py-2 flex items-center gap-2 text-[12.5px] font-mono text-[var(--color-ink)]">
+                <CloudUpload className="w-4 h-4 text-[var(--color-accent)] shrink-0" strokeWidth={1.8} />
+                <span className="truncate max-w-[150px]">hero-banner.png</span>
+                <ArrowRight className="w-3.5 h-3.5 text-[var(--color-ink-3)] shrink-0" />
+                <span className="sale-tag">R2</span>
+              </div>
+              <div className="rounded-full bg-[var(--color-accent)] text-white px-3 py-1.5 text-[11.5px] font-medium inline-flex items-center gap-1.5">
+                <Link2 className="w-3.5 h-3.5 shrink-0" strokeWidth={2} />
+                <span className="truncate max-w-[190px]">files.example.com/shared/…</span>
+                <Check className="w-3.5 h-3.5 shrink-0" strokeWidth={2.5} />
+              </div>
+            </div>
           </div>
         );
 

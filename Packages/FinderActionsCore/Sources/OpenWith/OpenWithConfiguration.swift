@@ -161,6 +161,8 @@ public enum OpenWithActions {
                 || obsoleteBuiltInIds.contains(action.id)
                 || action.id.hasPrefix("open-with.")
                 || CutActions.isCutAction(action.id)
+                || R2Actions.isR2Action(action.id)
+                || action.builtinId == R2BuiltinID.upload.rawValue
         }
         return result
     }

@@ -19,6 +19,7 @@ import {
   Hammer,
   Wifi,
   Search,
+  CloudUpload,
 } from 'lucide-react';
 import { AppleLogo } from './Navbar';
 import type { Language } from '../types';
@@ -38,10 +39,10 @@ interface FileItem {
 }
 
 const FILES: FileItem[] = [
-  { id: '1', name: 'hero-banner.png', size: '1.4 MB', type: 'PNG Image', iconType: 'image', matched: ['copy-path', 'copy-name', 'convert-webp', 'compress'] },
-  { id: '2', name: 'api-schema.json', size: '18 KB', type: 'JSON', iconType: 'json', matched: ['open-vscode', 'copy-path', 'format-json', 'compress'] },
-  { id: '3', name: 'deploy-pipeline.sh', size: '3.2 KB', type: 'Shell Script', iconType: 'sh', matched: ['open-terminal', 'open-vscode', 'copy-path', 'copy-name'] },
-  { id: '4', name: 'design-spec.pdf', size: '4.8 MB', type: 'PDF Document', iconType: 'pdf', matched: ['copy-path', 'copy-name', 'compress'] },
+  { id: '1', name: 'hero-banner.png', size: '1.4 MB', type: 'PNG Image', iconType: 'image', matched: ['copy-path', 'copy-name', 'convert-webp', 'compress', 'r2-upload'] },
+  { id: '2', name: 'api-schema.json', size: '18 KB', type: 'JSON', iconType: 'json', matched: ['open-vscode', 'copy-path', 'format-json', 'compress', 'r2-upload'] },
+  { id: '3', name: 'deploy-pipeline.sh', size: '3.2 KB', type: 'Shell Script', iconType: 'sh', matched: ['open-terminal', 'open-vscode', 'copy-path', 'copy-name', 'r2-upload'] },
+  { id: '4', name: 'design-spec.pdf', size: '4.8 MB', type: 'PDF Document', iconType: 'pdf', matched: ['copy-path', 'copy-name', 'compress', 'r2-upload'] },
   { id: '5', name: 'build-artifacts', size: '12 items', type: 'Folder', iconType: 'folder', matched: ['open-terminal', 'open-vscode', 'copy-path', 'compress'] },
 ];
 
@@ -369,6 +370,18 @@ export const FinderInteractiveMockup: React.FC<FinderInteractiveMockupProps> = (
                             <Scissors className="w-4 h-4 text-[#52525b] group-hover:text-white shrink-0" />
                             <span className="truncate">{t.menuItems.cut}</span>
                           </button>
+
+                          {selectedFile.matched.includes('r2-upload') && (
+                            <button
+                              type="button"
+                              role="menuitem"
+                              onClick={() => handleActionClick('uploadR2')}
+                              className="w-full h-8 px-3 rounded-[7px] flex items-center gap-2.5 hover:bg-[#0a7cff] hover:text-white text-left cursor-pointer group"
+                            >
+                              <CloudUpload className="w-4 h-4 text-[#52525b] group-hover:text-white shrink-0" />
+                              <span className="truncate">{t.menuItems.uploadR2}</span>
+                            </button>
+                          )}
 
                           {selectedFile.matched.includes('open-terminal') && (
                             <button

@@ -7,6 +7,7 @@ import FinderActionsCore
 enum SettingsSection: String, CaseIterable, Identifiable, Sendable {
     case actions
     case applications
+    case sharing
     case logs
     case permissions
     case general
@@ -14,7 +15,7 @@ enum SettingsSection: String, CaseIterable, Identifiable, Sendable {
     var id: String { rawValue }
 
     static let groups: [[SettingsSection]] = [
-        [.actions, .applications, .logs],
+        [.actions, .applications, .sharing, .logs],
         [.permissions, .general],
     ]
 
@@ -22,6 +23,7 @@ enum SettingsSection: String, CaseIterable, Identifiable, Sendable {
         switch self {
         case .actions: "Actions"
         case .applications: "Applications"
+        case .sharing: "Sharing"
         case .logs: "Logs"
         case .permissions: "Permissions"
         case .general: "General"
@@ -32,6 +34,7 @@ enum SettingsSection: String, CaseIterable, Identifiable, Sendable {
         switch self {
         case .actions: "bolt"
         case .applications: "square.grid.2x2"
+        case .sharing: "arrow.up.circle"
         case .logs: "clock.arrow.circlepath"
         case .permissions: "checkmark.shield"
         case .general: "gearshape"
@@ -49,6 +52,15 @@ enum SettingsAccessibilityID {
     static let inspectorSourceMode = "inspector.sourceMode"
     static let liveTestRun = "liveTest.run"
     static let logsFilter = "logs.filter"
+    static let r2Enabled = "sharing.r2.enabled"
+    static let r2Save = "sharing.r2.save"
+}
+
+enum R2SettingsSaveResult: Sendable, Equatable {
+    case saved
+    /// Persisted, but the enabled setup is incomplete so the Finder action stays hidden.
+    case needsAttention(String)
+    case failed(String)
 }
 
 @Observable
@@ -74,18 +86,22 @@ final class AppState {
     var openWithSettings: OpenWithSettings = .defaults
     var cutActionsEnabled = true
     var confirmMoveHereEnabled = true
+    var r2Configuration = R2Configuration.empty
 
     var onManifestChanged: (() -> Void)?
 
     /// Pending debounced save from continuous edits (typing in the inspector).
     private var pendingSave: Task<Void, Never>?
 
+    let r2ConfigurationStore: R2ConfigurationStore
+
     var effectiveManifest: ActionManifest {
-        CutActions.compose(
+        let withCut = CutActions.compose(
             baseManifest: OpenWithActions.compose(baseManifest: manifest, settings: openWithSettings),
             enabled: cutActionsEnabled,
             cutCount: 0
         )
+        return R2Actions.compose(baseManifest: withCut, configuration: r2Configuration)
     }
 
     init(store: ManifestStore = .makeDefault(), logStore: ExecLogStore? = nil, preferences: PreferencesStore = .live) {
@@ -95,7 +111,9 @@ final class AppState {
             .deletingLastPathComponent()
             .appendingPathComponent("logs", isDirectory: true)
         self.logStore = logStore ?? ExecLogStore(directory: logsDir)
-        self.executor = ActionExecutor(store: store)
+        let r2Store = R2ConfigurationStore(directory: store.fileURL.deletingLastPathComponent())
+        self.r2ConfigurationStore = r2Store
+        self.executor = ActionExecutor(store: store, r2ConfigurationStore: r2Store)
     }
 
     func bootstrap() {
@@ -125,6 +143,7 @@ final class AppState {
         }
         cutActionsEnabled = SharedConfiguration.loadCutEnabled(preferences: preferences)
         confirmMoveHereEnabled = SharedConfiguration.loadConfirmMoveHere(preferences: preferences)
+        r2Configuration = (try? r2ConfigurationStore.load())?.normalized() ?? .empty
     }
 
     func seedDefaults() {
@@ -355,6 +374,24 @@ final class AppState {
         SharedConfiguration.saveCutEnabled(cutActionsEnabled, preferences: preferences)
         SharedConfiguration.saveConfirmMoveHere(confirmMoveHereEnabled, preferences: preferences)
         onManifestChanged?()
+    }
+
+    /// Saves sharing credentials even when the setup is incomplete, so typing is
+    /// never lost; the generated Finder action only appears when `isReady`.
+    @discardableResult
+    func saveR2Configuration(_ configuration: R2Configuration) -> R2SettingsSaveResult {
+        let normalized = configuration.normalized()
+        do {
+            try r2ConfigurationStore.save(normalized)
+            r2Configuration = normalized
+            onManifestChanged?()
+            if let validationError = normalized.validationError {
+                return .needsAttention(validationError)
+            }
+            return .saved
+        } catch {
+            return .failed(error.localizedDescription)
+        }
     }
 
     func navigate(to section: SettingsSection, actionID: String? = nil) {
