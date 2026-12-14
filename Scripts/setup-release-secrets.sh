@@ -125,3 +125,4 @@ printf '%s' "$APPLE_APP_PASSWORD" | gh secret set APPLE_APP_PASSWORD --env relea
 echo "==> Done. Release with:"
 version=$(/usr/libexec/PlistBuddy -c 'Print :CFBundleShortVersionString' Apps/Host/Resources/Info.plist)
 echo "    git tag v$version && git push origin main v$version"
+echo "    Delete $p12 after this; GitHub has the certificate."

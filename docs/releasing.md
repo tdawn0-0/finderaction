@@ -29,7 +29,8 @@ FinderAction is distributed outside the Mac App Store as a notarized drag-and-dr
   This creates the protected `release` environment, limits it to `v*` tags,
   and stores `APPLE_ID` / `APPLE_TEAM_ID` as environment variables plus
   `MACOS_CERTIFICATE_P12` / `MACOS_CERTIFICATE_PASSWORD` /
-  `APPLE_APP_PASSWORD` as environment secrets.
+  `APPLE_APP_PASSWORD` as environment secrets. Delete the `.p12` after the
+  setup; GitHub has the certificate.
 
 ### For Promotional Web Deployment
 - **Node.js 24** and **npm**.

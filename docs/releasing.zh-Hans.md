@@ -29,7 +29,7 @@ FinderAction 支持通过官方开发者签名与公证的拖拽安装 DMG 镜�
   脚本会创建受保护的 `release` 环境、限制只有 `v*` 标签可访问，并写入
   `APPLE_ID` / `APPLE_TEAM_ID` 环境变量，以及
   `MACOS_CERTIFICATE_P12` / `MACOS_CERTIFICATE_PASSWORD` /
-  `APPLE_APP_PASSWORD` 环境密钥。
+  `APPLE_APP_PASSWORD` 环境密钥。配置完成后请删除 `.p12` 文件，GitHub 已保存证书。
 
 ### 宣传网站部署环境
 - **Node.js 24** 与 **npm**。
