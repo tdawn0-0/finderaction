@@ -27,28 +27,27 @@
 
 发布流程使用 Developer ID 签名、Hardened Runtime、Apple 公证、票据装订和 Gatekeeper 验证。
 
-```bash
-./Scripts/setup-signing.sh        # 本地发版：每台开发 Mac 只需执行一次
-./Scripts/setup-release-secrets.sh --p12 ... --apple-id ... --team-id ...  # Tag 自动发版：只需配置一次
-./Scripts/release.sh              # 在本地生成已测试、签名、公证的发布 ZIP
-```
-
-在 `main` 上推送版本 Tag 也会触发 GitHub Actions，自动测试、签名、公证，
-并把 ZIP 与 DMG 发布到 GitHub Release：
+本地发版工具：
 
 ```bash
-git tag v1.0.8 && git push origin main v1.0.8
+./Scripts/setup-signing.sh  # 每台开发 Mac 只需执行一次
+./Scripts/release.sh        # 测试、签名、公证，并写入 build/releases/
 ```
 
 ### 自动发布
 
 在 `main` 上推送版本 Tag 会运行 [`.github/workflows/release.yml`](.github/workflows/release.yml)：
-校验 Tag 与三个 Info.plist 版本，先在没有证书的环境运行测试，再在受保护的 `release`
-环境中完成 App 与 DMG 的签名、公证，发布 GitHub Release，随后把 `web/` 宣传站部署到
-Cloudflare Workers。带后缀的预发行 Tag（如 `v1.0.9-rc.1`）只发布 GitHub 预发行版，
-不部署网站。
 
-首次配置 GitHub：
+```bash
+git tag v1.0.8 && git push origin main v1.0.8
+```
+
+工作流会校验 Tag 与三个 Info.plist 版本，先在没有证书的环境运行测试，再在受保护的
+`release` 环境中完成 App 与 DMG 的签名、公证，发布带两个 `.sha256` 的 GitHub Release，
+随后把 `web/` 宣传站部署到 Cloudflare Workers。带后缀的预发行 Tag（如
+`v1.0.9-rc.1`）只发布 GitHub 预发行版，不部署网站。
+
+Tag 自动发版的一次性 GitHub 配置：
 
 ```bash
 ./Scripts/setup-release-secrets.sh --p12 ... --apple-id ... --team-id ...
@@ -62,9 +61,8 @@ gh variable set CLOUDFLARE_DEPLOY_ENABLED --body true
 **Workers Scripts: Edit**，Zone 权限选择 **Workers Routes: Edit**、**DNS: Edit** 和
 **Zone: Read**，并限定到账号与 `jyeu.xyz` 区域。`release` 环境只允许 `v*` Tag 访问。
 在 `CLOUDFLARE_DEPLOY_ENABLED` 为 `true` 之前，网站部署任务会被跳过。完整配置见
-[docs/releasing.zh-Hans.md](docs/releasing.zh-Hans.md)。
-
-产物位于 `build/releases/`。也可以继续手动部署网站：`./Scripts/deploy-web.sh`。
+[docs/releasing.zh-Hans.md](docs/releasing.zh-Hans.md)。也可以继续手动部署网站：
+`./Scripts/deploy-web.sh`。
 
 建议把生成的 `FinderAction.app` 放到 `/Applications`，便于扩展注册。
 

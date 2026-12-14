@@ -27,24 +27,29 @@ The build also verifies that the Host binary does not link SwiftUI.
 
 Releases use Developer ID signing, Hardened Runtime, Apple notarization, ticket stapling, and Gatekeeper validation.
 
+Local release tooling:
+
 ```bash
-./Scripts/setup-signing.sh        # once per development Mac for local releases
-./Scripts/setup-release-secrets.sh --p12 ... --apple-id ... --team-id ...  # once for tag releases
-./Scripts/release.sh              # local tested, signed, notarized release ZIP
+./Scripts/setup-signing.sh  # once per development Mac
+./Scripts/release.sh        # tests, signs, notarizes, and writes build/releases/
 ```
 
-Pushing a version tag on `main` also triggers GitHub Actions to test, sign,
-notarize, and publish the ZIP and DMG to a GitHub Release:
+### Automatic releases
+
+Tagging a version on `main` runs [`.github/workflows/release.yml`](.github/workflows/release.yml):
 
 ```bash
 git tag v1.0.8 && git push origin main v1.0.8
 ```
 
-### Automatic releases
+The workflow checks the tag and Info.plist versions, tests without the
+certificate, signs and notarizes both the app and DMG in the protected `release`
+environment, publishes the GitHub Release with both `.sha256` files, and then
+deploys the landing page in `web/` to Cloudflare Workers. Prerelease tags (for
+example `v1.0.9-rc.1`) publish a GitHub prerelease but skip the website
+deployment.
 
-Tagging a version on `main` runs [`.github/workflows/release.yml`](.github/workflows/release.yml). It checks the tag and Info.plist versions, tests without the certificate, signs and notarizes both the app and DMG in the protected `release` environment, publishes the GitHub Release, and then deploys the landing page in `web/` to Cloudflare Workers. Prerelease tags (for example `v1.0.9-rc.1`) publish a GitHub prerelease but skip the website deployment.
-
-One-time GitHub setup:
+One-time GitHub setup for tag releases:
 
 ```bash
 ./Scripts/setup-release-secrets.sh --p12 ... --apple-id ... --team-id ...
@@ -58,11 +63,9 @@ Create the Cloudflare token under **My Profile → API Tokens** with account
 **Workers Scripts: Edit** and zone **Workers Routes: Edit**, **DNS: Edit**, and
 **Zone: Read**, scoped to the account and the `jyeu.xyz` zone. The `release`
 environment only allows `v*` tags. The deploy job stays skipped until
-`CLOUDFLARE_DEPLOY_ENABLED` is `true`. See [docs/releasing.md](docs/releasing.md) for the
-complete setup.
-
-Release artifacts are written to `build/releases/`. The website can still be
-deployed manually with `./Scripts/deploy-web.sh`.
+`CLOUDFLARE_DEPLOY_ENABLED` is `true`. See [docs/releasing.md](docs/releasing.md)
+for the complete setup. The website can still be deployed manually with
+`./Scripts/deploy-web.sh`.
 
 Copy the built `FinderAction.app` to `/Applications` for everyday use (helps FinderSync registration).
 
