@@ -246,7 +246,7 @@ export const translations = {
         },
         {
           q: 'Does FinderAction send any data anywhere?',
-          a: 'No telemetry and no account. Everything stays local unless you opt in to Cloudflare R2 sharing: when you enable it and run the Finder action, the selected files are uploaded to the bucket and custom domain you configured.',
+          a: 'No telemetry and no account. Everything stays local unless you opt in to Cloudflare R2 sharing: when you enable it and run the Finder action, the selected files are uploaded to your bucket and the copied links use your custom domain.',
         },
         {
           q: 'How does Cloudflare R2 sharing work?',
@@ -512,7 +512,7 @@ export const translations = {
         },
         {
           q: 'FinderAction 会联网或上传数据吗？',
-          a: '无遥测、无账号。除非你主动启用 Cloudflare R2 分享，否则所有内容都只留在本机；启用并运行该访达动作时，所选文件会上传到你自己配置的存储桶和自定义域名。',
+          a: '无遥测、无账号。除非你主动启用 Cloudflare R2 分享，否则所有内容都只留在本机；启用并运行该访达动作时，所选文件会上传到你自己配置的存储桶，复制的链接使用你的自定义域名。',
         },
         {
           q: 'Cloudflare R2 分享如何工作？',
